@@ -3,248 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fdf7f3">
+<meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>CA Question Bank · RON</title>
+<title>CA · RON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#FCF2F6; --card:#FFFFFF; --ink:#2A1E24; --muted:#7A6270; --line:#F0D8E2;
-    --accent:#C9427E; --accent-d:#A62F63; --ok:#0F7A5A; --ok-bg:#DCF3E9; --ok-line:#9FDCC5;
-    --no:#B3261E; --no-bg:#FCE3E0; --no-line:#F0B9B3; --soft:#FAE7EF;
-    --font-ui:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
-    --font-code:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    color-scheme:light;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{
-      --bg:#150E12; --card:#20161C; --ink:#F3E6EB; --muted:#B79FA9; --line:#3B2A33;
-      --accent:#FF9BC0; --accent-d:#FFC0D6; --ok:#4FD6A3; --ok-bg:#12372B; --ok-line:#2A6B54;
-      --no:#FF8F82; --no-bg:#412220; --no-line:#6B3A35; --soft:#2A1D24;
-      color-scheme:dark;
-    }
-  }
-  *{box-sizing:border-box}
-  .doors{display:grid;gap:10px;margin-top:4px}
-  .door{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;cursor:pointer;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:inherit}
-  .door:hover{border-color:var(--accent)}
-  .door .dt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;font-weight:700;line-height:1.35}
-  .door .dn{font-family:var(--font-code);font-size:12.5px;color:var(--muted);background:var(--soft);
-    border-radius:99px;padding:1px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .door .dd{font-size:12.5px;color:var(--muted);line-height:1.45}
-  .cards{display:grid;gap:9px}
-  .cards .row{height:100%}
-  @media (min-width:700px){
-    .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-  .crumb{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font-size:13px;color:var(--muted)}
-  .crumb button{background:none;border:0;padding:0;color:var(--accent);font-weight:700;cursor:pointer;font-size:14px}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg);
-    color:var(--ink); min-height:100vh;
-    font-family:var(--font-ui); font-size:16px; line-height:1.6;
-    -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
-  }
-  .wrap{max-width:540px;margin:0 auto;padding:14px 14px 46px}
-  .brand{display:flex;align-items:center;gap:11px;margin:4px 2px 14px}
-  .logo{
-    width:46px;height:46px;border-radius:15px;flex:none;
-    background:var(--accent);
-    display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.6px;
-    box-shadow:none
-  }
-  h1{font-size:18px;margin:0;letter-spacing:.1px}
-  .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-  h2.sec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-    margin:22px 4px 9px;font-weight:700}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
-    box-shadow:0 8px 20px rgba(190,150,160,.10)}
-  .pad{padding:13px 14px}
-  .stack{display:flex;flex-direction:column;gap:9px}
-  button{font:inherit;color:inherit}
-  .row{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
-    background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;
-    text-align:left;cursor:pointer;transition:transform .06s ease, box-shadow .12s ease;
-    -webkit-user-select:none;user-select:none
-  }
-  .row:active{transform:scale(.988)}
-  .row .t{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
-  .row .s{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
-  .count{font-size:12px;color:var(--muted);white-space:nowrap;flex:none;
-    background:var(--soft);border-radius:999px;padding:4px 9px}
-  .count.done{background:#eaf6ef;color:#2f7d5d}
-  .primary{
-    background:linear-gradient(150deg,#e8a3b4,#d9849b);color:#fff;border:none;
-    box-shadow:0 10px 22px rgba(217,132,155,.32);font-weight:700;font-size:15.5px
-  }
-  .primary .s{color:rgba(255,255,255,.88)}
-  .primary .count{background:rgba(255,255,255,.22);color:#fff}
-  .ghost{background:var(--soft);border-color:var(--line)}
-  .tip{font-size:11.5px;color:var(--muted);text-align:center;margin:18px 8px 0;line-height:1.6}
-  .flower{font-size:15px}
+:root{
+  --bg:#0b1020; --card:#141b34; --card2:#1b2447;
+  --tx:#e8ecff; --mu:#9aa6d6;
+  --a:#7c5cff; --b:#00d4ff; --ok:#22c55e; --no:#ef4444; --w:#fbbf24;
+  --ink:var(--tx); --muted:var(--mu); --line:#ffffff14; --accent:var(--a); --accent-d:#c9d4ff;
+  --soft:#ffffff0f; --ok-bg:#22c55e22; --ok-line:#22c55e88; --no-bg:#ef444422; --no-line:#ef444488;
+  --font-ui:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --font-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-ui);
+  background:radial-gradient(900px 500px at 85% -10%,#2a1d6e66,transparent),radial-gradient(800px 500px at 0% 10%,#00d4ff22,transparent),var(--bg);
+  color:var(--tx);line-height:1.75;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+}
+header{text-align:center;padding:34px 10px 14px}
+header h1{font-size:clamp(26px,6vw,44px);font-weight:800;background:linear-gradient(90deg,var(--b),var(--a),#ff5ca8);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.3}
+header p{color:var(--mu);font-size:15px}
+.ronmark{display:inline-block;font-weight:800;font-size:12.5px;letter-spacing:.22em;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));border-radius:99px;padding:3px 14px 3px 16px;margin-bottom:10px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chip{background:#ffffff0f;border:1px solid #ffffff1c;border-radius:99px;padding:3px 12px;font-size:13px}
+nav{position:sticky;top:env(safe-area-inset-top);z-index:9;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#0b1020e6;backdrop-filter:blur(10px);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font:inherit;font-weight:600;color:var(--mu);background:var(--card);border:1px solid #ffffff14;border-radius:12px;padding:8px 14px;cursor:pointer}
+nav button.on{color:#fff;background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent}
+main{max-width:900px;margin:auto;padding:0 14px 40px}
+section[data-sec]{display:none;animation:f .35s}section[data-sec].on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:22px;margin:22px 0 10px}
+h2.sec{font-size:22px;color:var(--tx);margin:22px 0 10px;font-weight:700}
+.card{background:var(--card);border:1px solid #ffffff12;border-radius:18px;padding:16px 18px;margin:12px 0}
+.card h3{font-size:18px;margin-bottom:6px;color:var(--b);font-weight:700}
+.card ul{padding-inline-start:20px}.card li{margin:3px 0}
+.pad{padding:14px}
+.en{direction:ltr;unicode-bidi:embed;font-weight:600;color:#c9d4ff;display:inline-block}
+code,.k{background:#ffffff14;border-radius:6px;padding:0 6px;direction:ltr;unicode-bidi:embed;font-family:var(--font-code);font-size:.92em}
+.tip{border-inline-start:4px solid var(--w);background:#fbbf2414;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+th,td{padding:8px 10px;border-bottom:1px solid #ffffff14;text-align:start;vertical-align:top}
+th{color:var(--b);background:var(--card2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card2);border-radius:14px;padding:12px;text-align:center;cursor:pointer;border:1px solid #ffffff14;transition:.2s;color:inherit;font:inherit}
+.tile:active{transform:scale(.97)}.tile b{display:block;font-size:17px}.tile span{color:var(--mu);font-size:13px}
+.brand{display:flex;align-items:center;gap:11px;margin:4px 2px 14px}
+.brand h1{font-size:20px;font-weight:800}
+.logo{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;font-size:12.5px;letter-spacing:.6px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.sub{font-size:13px;color:var(--mu);margin-top:2px}
+.crumb{display:flex;align-items:center;gap:8px;margin:14px 2px 6px;font-size:13px;color:var(--mu)}
+.crumb button{background:none;border:0;padding:0;color:var(--b);font-weight:700;cursor:pointer;font-size:14px;font-family:inherit}
+.panel{background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:12px 14px;margin:12px 0}
+.dt{font-weight:700;font-size:16px}
+.dn{font-size:12.5px;color:var(--mu);background:#ffffff10;border-radius:99px;padding:2px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dd{display:block;font-size:13px;color:var(--mu);line-height:1.5}
+.cards{display:grid;gap:9px;margin:8px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--card2);border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:.15s}
+.row:hover{border-color:var(--a)}
+.row:active{transform:scale(.99)}
+.row .t{display:block;font-size:15px;font-weight:700;line-height:1.4}
+.row .s{display:block;font-size:12.5px;color:var(--mu);margin-top:3px;line-height:1.4}
+.row .count{font-size:12.5px;color:var(--mu);white-space:nowrap;flex:none;background:#ffffff10;border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.row .count.done{background:var(--ok-bg);color:var(--ok)}
+.row.primary{background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent;color:#fff}
+.row.primary .t{color:#fff}.row.primary .s{color:#eaf2ff}.row.primary .count{background:#ffffff26;color:#fff}
+.row.ghost{background:var(--card)}
+.primary{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.ghost{background:var(--card);border:1px solid #ffffff14;color:var(--tx)}
+.doors{display:grid;gap:10px;margin-top:8px}
+.door{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;cursor:pointer;background:var(--card);border:1px solid #ffffff12;border-radius:18px;padding:14px 16px;color:inherit;font:inherit}
+.door:hover{border-color:var(--a)}
+.door .dt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px}
+.door .dd{font-size:13px}
+.flower{font-size:15px}
+.tip.small{font-size:13px}
+.okc{color:var(--ok);font-weight:700}.noc{color:var(--no);font-weight:700}
+.pbar{display:flex;height:5px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%}
+.pbar .ok{background:var(--ok)}.pbar .no{background:var(--no)}
+.hidden{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- quiz ---------- */
+.qtop{display:flex;align-items:center;gap:12px;margin:16px 0 8px}
+.back{width:40px;height:40px;flex:none;border-radius:12px;border:1px solid #ffffff14;background:var(--card);color:var(--tx);display:grid;place-items:center;font-size:18px;cursor:pointer}
+.bar{flex:1;height:6px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--b),var(--a));transition:width .3s}
+.qn{font-size:13px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.live{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:8;background:#0e1530f2;backdrop-filter:blur(10px);border:1px solid #ffffff1a;border-radius:14px;padding:8px 12px;margin:8px 0 10px;font-size:13.5px;font-weight:700}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{flex:none;min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.srcchip{font-size:12.5px;line-height:1.4;color:#c9d4ff;background:#ffffff10;border:1px solid #ffffff14;border-radius:99px;padding:2px 10px;max-width:100%;overflow-wrap:anywhere}
+.lecchip{font-size:12.5px;line-height:1.4;font-weight:700;color:var(--b);background:var(--card2);border:1px solid #ffffff14;border-radius:99px;padding:2px 10px;white-space:nowrap;font-family:inherit}
+.lecchip.none{font-weight:400;color:var(--mu);background:transparent;border:1px dashed #ffffff26;white-space:normal}
+.lecchip.tap{cursor:pointer;padding:3px 11px}
+.slidebox{border:1px solid #ffffff14;border-radius:12px;padding:10px 12px;margin:0 0 12px;background:var(--card2)}
+.slidebox .sbh{font-size:13.5px;font-weight:700;color:var(--b)}
+.slidebox .sbn{font-size:12px;color:var(--mu);margin-top:6px;line-height:1.5}
+.qtext{font-size:16.5px;font-weight:600;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;direction:ltr;text-align:left}
+.qimg{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0 2px;border:1px solid #ffffff14}
+pre.code{margin:12px 0 2px;padding:11px 12px;background:#0a0f1e;color:#e8ecff;border-radius:12px;border:1px solid #ffffff14;font-family:var(--font-code);font-size:12.5px;line-height:1.55;overflow-x:auto;direction:ltr;text-align:left;white-space:pre}
+.opts{display:flex;flex-direction:column;gap:0;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;direction:ltr;font:inherit;font-size:15px;color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:12px;padding:10px 12px;margin:7px 0;cursor:pointer;transition:.15s}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#ffffff14;color:var(--tx)}
+.opt:hover:not(.locked){border-color:var(--a)}
+.opt.correct{background:#22c55e22;border-color:var(--ok)}
+.opt.correct .k{background:var(--ok);color:#04170a}
+.opt.wrong{background:#ef444422;border-color:var(--no)}
+.opt.wrong .k{background:var(--no);color:#fff}
+.opt.dim{opacity:.55}.opt.locked{cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:10px 12px;border:1px solid #ffffff14;background:var(--card2)}
+.fb.good{background:#22c55e18;border-color:#22c55e66}
+.fb.bad{background:#ef444418;border-color:#ef444466}
+.ar{direction:rtl;text-align:right;font-family:var(--font-ui);font-size:15.5px;line-height:1.8}
+.ans{margin-top:9px;font-size:14px;line-height:1.55;direction:ltr;text-align:left;border-top:1px dashed #ffffff1f;padding-top:9px}
+.ans b{color:var(--ok)}
+.exp{margin-top:9px;font-size:14px;line-height:1.6;color:#cdd6f5;white-space:pre-wrap}
+.note{margin-top:9px;font-size:12.5px;line-height:1.55;color:var(--mu);border-inline-start:3px solid var(--w);padding-inline-start:9px}
+.next{margin-top:14px;width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+.grade{display:flex;gap:9px;margin-top:11px}
+.grade button{flex:1;border-radius:12px;padding:11px 8px;font-weight:700;font-size:14px;border:1px solid #ffffff14;background:var(--card);color:var(--tx);cursor:pointer;font-family:inherit}
+.grade .yes{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok)}
+.grade .nope{border-color:var(--no-line);background:var(--no-bg);color:var(--no)}
+.reveal-btn{margin-top:14px;width:100%;border:2px dashed #ffffff26;background:var(--card2);border-radius:12px;padding:13px;font-weight:700;font-size:15px;color:var(--b);cursor:pointer;font-family:inherit}
+.score{text-align:center;padding:14px 8px 10px}
+.score .big{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.score .big small{font-size:19px;font-weight:600;color:var(--mu)}
+.score .pct{font-size:13px;color:var(--mu);margin-top:4px}
+.ring{margin:0 auto 12px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--a) var(--p),#ffffff14 0)}
+.ring>span{width:74px;height:74px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:19px;font-weight:800}
+.wrongitem{border:1px solid #ffffff12;border-radius:14px;padding:12px 13px;background:var(--card);margin-bottom:8px}
+.wrongitem .qq{font-size:13.5px;line-height:1.5;font-weight:700}
+.wrongitem .mm{font-size:12.5px;line-height:1.6;margin-top:7px;color:var(--mu)}
+.wrongitem .mm b{color:var(--ok);font-weight:700}
+.wrongitem .mm s{color:var(--no);text-decoration:none}
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+@media (min-width:700px){
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards>.row.primary{grid-column:1 / -1}
+}
 
-  /* quiz */
-  .qtop{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
-  .back{
-    width:38px;height:38px;flex:none;border-radius:12px;border:1px solid var(--line);background:#fff;
-    display:grid;place-items:center;font-size:17px;cursor:pointer
-  }
-  .bar{flex:1;height:9px;border-radius:999px;background:#f3ded7;overflow:hidden}
-  .bar > i{display:block;height:100%;border-radius:999px;
-    background:linear-gradient(90deg,#eeb4c3,#d9849b);transition:width .25s ease}
-  .qn{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .chip{display:inline-block;font-size:11px;color:var(--accent-d);background:#fbe9ee;
-    border-radius:999px;padding:4px 10px;margin-bottom:10px}
-  .qnum{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--accent);
-    border-radius:8px;padding:3px 8px;margin-bottom:9px;letter-spacing:.03em}
-  .qtext{font-size:16.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
-  .live{font-size:11.5px;color:var(--muted);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
-  .exp{margin-top:9px;font-size:13.5px;line-height:1.55;color:#5b4a4d;white-space:pre-wrap}
-  pre.code{margin:12px 0 2px;padding:11px 12px;background:#2f2a2b;color:#f4ece9;border-radius:12px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    font-size:12.5px;line-height:1.5;overflow-x:auto;direction:ltr;text-align:left;white-space:pre;
-    -webkit-overflow-scrolling:touch}
-  pre.code code{font:inherit;color:inherit;white-space:pre}
-
-  /* wide screens: keep the phone layout untouched, give laptops room */
-  @media (min-width:900px){
-    .wrap{max-width:1040px;padding:24px 24px 64px}
-    .brand{margin:6px 2px 18px}
-    .logo{width:52px;height:52px;border-radius:16px;font-size:13.5px}
-    h1{font-size:22px}
-    .sub{font-size:13.5px}
-    h2.sec{font-size:12.5px;margin:26px 6px 10px}
-    .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .stack > .row.primary{grid-column:1 / -1}
-    .row{padding:15px 17px}
-    .row .t{font-size:15.5px}
-    .row .s{font-size:12px}
-    .pad{padding:22px 26px}
-    .qtext{font-size:18px;max-width:46em}
-    .opts{max-width:680px}
-    .opt{padding:14px 16px}
-    pre.code{font-size:13.5px;padding:14px 16px;max-height:460px;overflow:auto}
-    .fb{max-width:720px}
-    .ans,.exp,.note{max-width:680px}
-    .score .big{font-size:52px}
-    .score .ring{width:112px;height:112px}
-    .score .ring > span{width:88px;height:88px;font-size:22px}
-    .wrongitem{max-width:760px}
-    .tip{max-width:680px;margin-left:auto;margin-right:auto}
-    .next{max-width:420px}
-    .actions{max-width:420px}
-  }
-  .qimg{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0 2px;border:1px solid var(--line)}
-  .opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-  .opt{
-    display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
-    background:#fff;border:1.6px solid var(--line);border-radius:16px;padding:14px 14px;
-    font-size:15px;line-height:1.42;cursor:pointer;min-height:56px;
-    transition:background .15s ease,border-color .15s ease,transform .06s ease
-  }
-  .opt:active{transform:scale(.99)}
-  .opt .k{
-    flex:none;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--muted);
-    font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:1px
-  }
-  .opt.correct{background:var(--ok-bg);border-color:var(--ok-line)}
-  .opt.correct .k{background:var(--ok);color:#fff}
-  .opt.wrong{background:var(--no-bg);border-color:var(--no-line)}
-  .opt.wrong .k{background:var(--no);color:#fff}
-  .opt.dim{opacity:.62}
-  .opt.locked{cursor:default}
-  .fb{margin-top:14px;border-radius:16px;padding:13px 14px;border:1px solid var(--line);background:var(--soft)}
-  .fb.good{background:var(--ok-bg);border-color:var(--ok-line)}
-  .fb.bad{background:var(--no-bg);border-color:var(--no-line)}
-  .ar{direction:rtl;text-align:right;
-    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;
-    font-size:15.5px;line-height:1.6}
-  .ans{margin-top:9px;font-size:14px;line-height:1.45;direction:ltr;text-align:left;
-    border-top:1px dashed rgba(0,0,0,.12);padding-top:9px}
-  .ans b{color:var(--ok)}
-  .note{margin-top:9px;font-size:12.5px;line-height:1.5;color:var(--muted);
-    border-left:3px solid var(--line);padding-left:9px}
-  .next{
-    margin-top:14px;width:100%;border:none;border-radius:16px;padding:16px;
-    background:linear-gradient(150deg,#e8a3b4,#d9849b);color:#fff;font-weight:700;font-size:16px;
-    box-shadow:0 10px 22px rgba(217,132,155,.30);cursor:pointer
-  }
-  .grade{display:flex;gap:9px;margin-top:11px}
-  .grade button{flex:1;border-radius:14px;padding:13px 8px;font-weight:700;font-size:14px;
-    border:1.6px solid var(--line);background:#fff;cursor:pointer}
-  .grade .yes{border-color:var(--ok-line);background:var(--ok-bg);color:#2f7d5d}
-  .grade .nope{border-color:var(--no-line);background:var(--no-bg);color:#b34747}
-  .reveal-btn{margin-top:14px;width:100%;border:1.6px dashed #e2bcc6;background:#fff;
-    border-radius:16px;padding:15px;font-weight:700;font-size:15px;color:var(--accent-d);cursor:pointer}
-
-  /* results */
-  .score{text-align:center;padding:22px 16px 18px}
-  .score .big{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05}
-  .score .big small{font-size:19px;font-weight:600;color:var(--muted)}
-  .score .pct{font-size:13px;color:var(--muted);margin-top:4px}
-  .ring{margin:0 auto 12px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
-    background:conic-gradient(var(--accent) var(--p), #f3ded7 0);}
-  .ring > span{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;
-    font-size:19px;font-weight:800}
-  .wrongitem{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff;margin-bottom:8px}
-  .wrongitem .qq{font-size:13.5px;line-height:1.45;font-weight:600}
-  .wrongitem .mm{font-size:12.5px;line-height:1.5;margin-top:7px;color:var(--muted)}
-  .wrongitem .mm b{color:#2f7d5d;font-weight:700}
-  .wrongitem .mm s{color:#b34747;text-decoration:none}
-  .actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-  .hidden{display:none}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-  /* one palette: no hardcoded pinks left over from the old skin */
-  .row{background:var(--card)}
-  .card{background:var(--card)}
-  .row.primary{background:var(--accent);background-image:none}
-  .count.done{background:var(--ok-bg);color:var(--ok)}
-  .back,.qn{background:var(--card)}
-  .bar{background:var(--soft)}
-  .bar i{background:var(--accent);background-image:none}
-  .chip{background:var(--soft);color:var(--accent-d)}
-  .next{background:var(--accent);background-image:none}
-  .grade button{background:var(--card)}
-  .grade .yes{color:var(--ok)}
-  .grade .nope{color:var(--no)}
-  .reveal-btn{border-color:var(--line);background:var(--card)}
-  .score .ring{background:conic-gradient(var(--accent) var(--p), var(--soft) 0)}
-  .score .ring > span{background:var(--card)}
-  .wrongitem{background:var(--card)}
-  .wrongitem .mm b{color:var(--ok)}
-  .wrongitem .mm s{color:var(--no)}
-  .opt.correct{background:var(--ok-bg);border-color:var(--ok)}
-  .opt,.row,.back{background:var(--card)}
-  .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-  .srcchip{font-size:12px;line-height:1.4;color:var(--accent-d);background:var(--soft);
-    border:1px solid var(--line);border-radius:99px;padding:2px 10px;max-width:100%;overflow-wrap:anywhere}
-  .lecchip{font-size:12px;line-height:1.4;font-weight:600;color:var(--accent-d);background:var(--card);
-    border:1px solid var(--accent);border-radius:99px;padding:2px 10px;white-space:nowrap}
-  .lecchip.none{font-weight:400;color:var(--muted);background:transparent;border:1px dashed var(--line);white-space:normal}
-  .lecchip.tap{cursor:pointer;font-family:inherit;padding:3px 11px}
-  .lecchip.tap:active{transform:scale(.98)}
-  .slidebox{border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:0 0 12px;background:var(--soft)}
-  .slidebox .sbh{font-size:13px;font-weight:600;color:var(--accent-d)}
-  .slidebox .sbn{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
-  .okc{color:var(--ok);font-weight:600}
-  .noc{color:var(--no);font-weight:600}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-top:12px}
-  .pbar{display:flex;height:5px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:7px}
-  .pbar i{display:block;height:100%}
-  .pbar .ok{background:var(--ok)}
-  .pbar .no{background:var(--no)}
-  .opt.wrong{background:var(--no-bg);border-color:var(--no)}
-  pre.code{background:#1E1418;color:#F3E7EC}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
-<script>
-const DATA = {"sets":[{"id":"mine-ca","grp":"mine","ord":1,"title":"CA Interactive MCQ Bank (88Q)","sub":"the interactive bank you have","src":"CA Interactive MCQ Bank (88Q)"},{"id":"lec-1","grp":"lec","ord":1,"title":"Written from your slides - Lecture 1","sub":"with the slide pinned","src":"Written from your slides - Lecture 1"},{"id":"lec-2","grp":"lec","ord":2,"title":"Written from your slides - Lecture 2","sub":"with the slide pinned","src":"Written from your slides - Lecture 2"},{"id":"lec-4","grp":"lec","ord":4,"title":"Written from your slides - Lecture 4","sub":"with the slide pinned","src":"Written from your slides - Lecture 4"},{"id":"ca-oral-m4","grp":"exam","ord":5,"title":"CA oral exam - model 4, 27 Dec 2026","sub":"10 true/false","src":"CA oral exam - model 4, 27 Dec 2026"}],"lects":[{"id":"l1","name":"Lecture 1","sub":"the slides of lecture 1"},{"id":"l2","name":"Lecture 2","sub":"the slides of lecture 2"},{"id":"l4","name":"Lecture 4","sub":"the slides of lecture 4"}],"qs":[{"i":557222,"s":"mine-ca","n":"1","q":"The Memory Address Register (MAR) holds the data that is read from memory.","c":null,"o":["False","True"],"a":0,"t":null,"e":"False — The MAR holds the memory address being accessed, whereas the Memory Data Register (MDR / MBR) holds the actual data read from or written to memory.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)","l":1,"slL":1,"sl":17,"slp":17},{"i":795161,"s":"mine-ca","n":"2","q":"What is register annotation primarily used for in computer architecture?","c":null,"o":["Optimizing cache performance","Storing data temporarily in memory","Increasing the clock speed of the CPU","Providing descriptive labels to registers to indicate their function"],"a":3,"t":null,"e":"Register annotation assigns clear, descriptive labels (such as PC, MAR, MDR, IR, AC) to registers to indicate their architectural role and function.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)","l":1,"slL":1,"sl":16,"slp":16},{"i":383030,"s":"mine-ca","n":"3","q":"Which register typically holds the address of the memory location to be read?","c":null,"o":["Memory Address Register (MAR)","Memory Data Register (MDR)","Program Counter (PC)","Instruction Register (IR)"],"a":0,"t":null,"e":"The Memory Address Register (MAR) stores the target memory address for both read and write operations.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":184528,"s":"mine-ca","n":"4","q":"In register annotation, a register labeled as \"PC\" typically refers to:","c":null,"o":["Processor Core","Process Control","Page Counter","Program Counter"],"a":3,"t":null,"e":"PC stands for Program Counter, which holds the address of the next instruction to be fetched and executed.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":861460,"s":"mine-ca","n":"5","q":"Which of the following is NOT used to control data transfer between registers and a bus?","c":null,"o":["Control signals","ALU","Multiplexer","Tri-state buffer"],"a":1,"t":null,"e":"The Arithmetic Logic Unit (ALU) performs arithmetic and logical operations; multiplexers, tri-state buffers, and control signals govern bus transfers.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)","l":2,"slL":2,"sl":4,"slp":4},{"i":444303,"s":"mine-ca","n":"6","q":"What is the primary purpose of a memory read operation?","c":null,"o":["To store data into memory","To retrieve data from a specific memory address","To clear the data in a register","To control data flow between registers"],"a":1,"t":null,"e":"A memory read operation fetches/retrieves stored data from a specified memory address into the CPU (via the MDR).","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":230783,"s":"mine-ca","n":"7","q":"What is the purpose of a tri-state buffer in data transfer?","c":null,"o":["It allows multiple sources to connect to the bus without interference","It stores data","It generates control signals","It performs arithmetic operations"],"a":0,"t":null,"e":"Tri-state buffers switch between logic 0, logic 1, and a high-impedance (Hi-Z) disconnected state, allowing multiple devices to share a bus safely.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":823955,"s":"mine-ca","n":"8","q":"How many bits of data can a 4-bit register hold?","c":null,"o":["8 bits","2 bits","4 bits","16 bits"],"a":2,"t":null,"e":"An n-bit register consists of n flip-flops and stores n bits of binary data; therefore, a 4-bit register holds 4 bits.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":644376,"s":"mine-ca","n":"9","q":"When data is transferred from the bus to a register, what must happen to the register?","c":null,"o":["It must be disabled","It must be cleared before loading","It must enter a high-impedance state","It must be enabled to load data from the bus"],"a":3,"t":null,"e":"The destination register's load/enable control signal must be activated so it latches data from the bus on the clock edge.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)","l":2,"slL":2,"sl":5,"slp":5},{"i":631199,"s":"mine-ca","n":"10","q":"When reading from memory, where is the retrieved data typically placed first?","c":null,"o":["Program Counter","Instruction Register","Accumulator","Memory Data Register (MDR)"],"a":3,"t":null,"e":"During a memory read, data travels across the data bus and is latched into the Memory Data Register (MDR) first.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":874518,"s":"mine-ca","n":"11","q":"What is a common method to control which register receives data from the bus?","c":null,"o":["Using an ALU","Increasing the bus width","Adding more memory","Using a multiplexer or decoder"],"a":3,"t":null,"e":"Decoders (activating individual register Load lines) and multiplexers are standard mechanisms for routing bus transfers.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":619650,"s":"mine-ca","n":"12","q":"When data is transferred from the bus to a register in a CPU, where does it typically originate?","c":null,"o":["Secondary storage","ALU output or memory","Control unit only","Cache only"],"a":1,"t":null,"e":"Data placed onto the CPU's internal/system bus typically comes from another register, the ALU output, or main memory (via MDR).","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":536255,"s":"mine-ca","n":"13","q":"During a memory read operation, data flows from memory to the CPU via the data bus.","c":null,"o":["False","True"],"a":1,"t":null,"e":"True — The CPU places the target address on the address bus, issues a read signal on the control bus, and receives the data over the bidirectional data bus.","note":null,"img":null,"src":"CA Interactive Bank · Quiz 1 — Computer Architecture (Registers & Memory Operations)"},{"i":207455,"s":"mine-ca","n":"14","q":"In the multiplexer-based bus design, the select lines (x, y) determine:","c":null,"o":["The size of the memory","The number of output lines","Bus width","Which register drives the bus"],"a":3,"t":null,"e":"Selection lines control which input line of each multiplexer is routed to the common bus, choosing the source register driving the bus.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":989000,"s":"mine-ca","n":"15","q":"In the centralized bus approach, the control circuits are responsible for:","c":null,"o":["Selecting source and destination registers","Reducing processor temperature","Increasing memory size","Executing arithmetic operations"],"a":0,"t":null,"e":"Control circuits manage bus arbitration and activate control signals to specify which register writes to the bus (source) and which loads from it (destination).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers","l":2,"slL":2,"sl":4,"slp":4},{"i":774324,"s":"mine-ca","n":"16","q":"The term \"bus\" refers to:","c":null,"o":["A storage element","A communication pathway shared by multiple registers","A control register","A type of arithmetic unit"],"a":1,"t":null,"e":"A bus is a set of common wires/lines serving as a shared communication pathway for transferring binary data among multiple components.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":270168,"s":"mine-ca","n":"17","q":"Fully connecting n registers directly requires how many lines?","c":null,"o":["n","n² / 2","n(n − 1)","2n"],"a":2,"t":null,"e":"Each of the n registers requires dedicated point-to-point connections to the other (n − 1) registers, yielding n(n − 1) directed connections.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers","l":2,"slL":2,"sl":4,"slp":4},{"i":453453,"s":"mine-ca","n":"18","q":"The operation BUS ← R means that data flows from the bus into register R.","c":null,"o":["False","True"],"a":0,"t":null,"e":"False — In Register Transfer Language (RTL), the arrow points from source to destination. BUS ← R transfers data from R onto the BUS (R → BUS is R ← BUS).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":609092,"s":"mine-ca","n":"19","q":"When the control input (C) to a tri-state buffer is 0, the output becomes:","c":null,"o":["Logic 0","High impedance","Logic 1","Same as input A"],"a":1,"t":null,"e":"When C = 0, an active-high tri-state buffer enters the high-impedance state (Hi-Z), electrically isolating its output from the shared bus.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":425486,"s":"mine-ca","n":"20","q":"The 2×4 decoder is used to:","c":null,"o":["Enable one register at a time based on the select lines","Control the bus buffer impedance","Convert 4 input signals into 2 outputs","Perform arithmetic operations on bus data"],"a":0,"t":null,"e":"A 2×4 decoder decodes 2 select bits into 4 mutually exclusive enable lines so at most one register drives the bus at any instant.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":987281,"s":"mine-ca","n":"21","q":"Why is it impractical to directly connect every register to every other register in a large digital system?","c":null,"o":["It requires too many data and control lines","Registers cannot communicate directly","It increases the clock cycle time","It slows down the CPU"],"a":0,"t":null,"e":"Point-to-point wiring between all register pairs causes quadratic growth in wiring complexity, hardware area, and control signals.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers","l":2,"slL":2,"sl":4,"slp":4},{"i":470468,"s":"mine-ca","n":"22","q":"The cost of directly connecting all registers to each other is classified as:","c":null,"o":["O(n)","O(n²)","O(2ⁿ)","O(log n)"],"a":1,"t":null,"e":"Since n(n − 1) = n² − n, the asymptotic wiring and hardware complexity scales quadratically as O(n²).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers","l":2,"slL":2,"sl":4,"slp":4},{"i":863874,"s":"mine-ca","n":"23","q":"Registers A, B, C, and D can all place data on the bus at the same time.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — Only one source register may drive a shared bus per clock cycle; simultaneous driving causes bus contention and data corruption.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":895066,"s":"mine-ca","n":"24","q":"The bus allows data to be transferred from any register to the bus when selected.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True — Configuring the multiplexer select lines or tri-state buffer enables lets any connected register place its data onto the bus.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":631784,"s":"mine-ca","n":"25","q":"What is the alternative approach proposed instead of fully connected registers?","c":null,"o":["Using wireless data transfer","Using a centralized bus for data transfer","Using cache memory","Connecting only adjacent registers"],"a":1,"t":null,"e":"A shared centralized bus (built with multiplexers or tri-state buffers) reduces wiring complexity from O(n²) down to O(n).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":110050,"s":"mine-ca","n":"26","q":"The purpose of using multiplexers in the bus system is to:","c":null,"o":["Improve ALU performance","Increase register size","Select the correct data source for the bus","Reduce memory latency"],"a":2,"t":null,"e":"Multiplexers route the corresponding bit from the chosen source register onto each line of the common bus.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":596512,"s":"mine-ca","n":"27","q":"The bus approach eliminates the need for control circuits.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — Control circuits (select lines, decoders, and register load signals) are still essential to coordinate source and destination registers.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers","l":2,"slL":2,"sl":4,"slp":4},{"i":642597,"s":"mine-ca","n":"28","q":"The purpose of a tri-state buffer in the bus system is to:","c":null,"o":["Allow multiple registers to write simultaneously","Control when a device is connected to or disconnected from the bus","Increase the voltage of the input","Amplify the data signals on the bus"],"a":1,"t":null,"e":"Tri-state buffers act as electronic switches that connect an output to the bus when enabled and isolate it (Hi-Z) when disabled.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2025 — Bus Architecture, Multiplexers & Tri-State Buffers"},{"i":619465,"s":"mine-ca","n":"29","q":"Interrupts are provided primarily as a way to improve processing efficiency, which means the processor can be used for processing something else (e.g., open and edit a Word document) while I/O operation (e.g., printing) is in progress.","c":null,"o":["False","True"],"a":1,"t":null,"e":"True — Interrupts prevent the CPU from wasting cycles polling slow I/O devices, allowing useful computation during I/O operations.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":540866,"s":"mine-ca","n":"30","q":"Disable interrupt and define priority are the main classes in multiple interrupts.","c":null,"o":["False","True"],"a":1,"t":null,"e":"True — The two standard approaches to handling multiple interrupts are disabling interrupts (sequential processing) and defining interrupt priorities (nested interrupts).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":378156,"s":"mine-ca","n":"31","q":"Among the following statements on execution cycle, which one is incorrect?","c":null,"o":["Data processing in some arithmetic or logical operation","Data transfer between CPU and I/O module","Instruction loaded into Instruction Register","Data transfer between CPU and main memory"],"a":2,"t":null,"e":"Loading the instruction into the Instruction Register (IR) happens during the Fetch Cycle, not the Execute Cycle.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":828861,"s":"mine-ca","n":"32","q":"Swap memory can be considered as a type of cache memory.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — Swap memory resides on secondary storage (disk/SSD) as an extension of virtual memory, not fast SRAM cache memory.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":318340,"s":"mine-ca","n":"33","q":"Compatibility is significant in the computer architecture field. It includes two categories; one of them is forward compatibility, which is known as \"New hardware can run existing software. For instance, Core2 Duo can run SW written for Pentium4, Pentium M, Pentium-III, Pentium-II, Pentium, 486, 386, 286.\"","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — New hardware running older/existing software is Backward Compatibility, not forward compatibility.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":879242,"s":"mine-ca","n":"34","q":"Direct Memory Access (DMA) can be used for data exchanges between I/O devices and memory (not controlled by the processor). Therefore, the interruption is not necessary.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True (per course exam key) — DMA transfers blocks directly between I/O and main memory without continuous CPU intervention during each word transfer.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":963148,"s":"mine-ca","n":"35","q":"Which of the following statements accurately describes direct and indirect memory addressing?","c":null,"o":["Direct memory addressing allows direct access to memory locations, while indirect memory addressing requires additional steps to access memory.","Both direct and indirect memory addressing require additional steps to access memory."],"a":0,"t":null,"e":"Direct addressing contains the effective memory address directly in the instruction, while indirect addressing points to a memory location holding the effective address.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":260814,"s":"mine-ca","n":"36","q":"Define priorities interrupt can be called as \"Nested interrupt\".","c":null,"o":["False","True"],"a":1,"t":null,"e":"True — Priority-based interrupt handling allows a higher-priority interrupt to preempt a lower-priority ISR, forming nested interrupts.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":284473,"s":"mine-ca","n":"37","q":"Among the following statements on ISA, which one is incorrect?","c":null,"o":["ISA works as interface between hardware and software.","ISA is a part of the computer design and it mainly relied on the width of buses to improve interaction between different modules in the computer.","ISA is entire group of commands implemented into the processor's microarchitecture.","ISA defines the set of commands that processor can perform to execute the program instructions."],"a":1,"t":null,"e":"Bus width and physical module interconnections belong to Computer Organization / Microarchitecture, not the abstract Instruction Set Architecture (ISA).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":853628,"s":"mine-ca","n":"38","q":"Computer Design refers to those attributes of a system that have a direct impact on the logical execution of a program.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — Attributes with a direct impact on logical program execution define Computer Architecture, whereas Computer Design/Organization implements those specifications.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":991071,"s":"mine-ca","n":"39","q":"Which technology marked a significant development in the fourth generation of computers?","c":null,"o":["Transistor","Integrated Circuits","Magnetic Core Memory","Microprocessor"],"a":3,"t":null,"e":"Fourth-generation computers (1970s–present) are defined by VLSI and the Microprocessor (putting the entire CPU on a single chip).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":342216,"s":"mine-ca","n":"40","q":"Among the following options on Interconnections, which bus is responsible for carrying instructions between the CPU and memory?","c":null,"o":["Data Bus","Address Bus","Control Bus","Instruction Bus"],"a":0,"t":null,"e":"Both data words and fetched machine instructions travel between main memory and the CPU over the Data Bus.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":270502,"s":"mine-ca","n":"41","q":"With interrupt, the instruction cycle can be calculated as follows: Instruction Cycle = Fetch Cycle + Execute Cycle + (1 - Interrupt Cycle)","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — With interrupts enabled, the full cycle is Fetch Cycle + Execute Cycle + Interrupt Cycle (not 1 − Interrupt Cycle).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":418225,"s":"mine-ca","n":"42","q":"Calling for the bus in multiple buses technique is considered as a control signal that can be carried on the control bus.","c":null,"o":["False","True"],"a":1,"t":null,"e":"True — Bus Request and Bus Grant arbitration signals are control signals transmitted across the Control Bus.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":241201,"s":"mine-ca","n":"43","q":"________ describes how a particular processor will handle and implement instructions from ISA.","c":null,"o":["Microinstructions","Microprocessor","Microarchitecture","Microcontroller"],"a":2,"t":null,"e":"Microarchitecture (computer organization) specifies the internal hardware implementation of a given Instruction Set Architecture (ISA).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2023/2024 — Group A/B (Interrupts, ISA, Buses & Addressing)"},{"i":354343,"s":"mine-ca","n":"44","q":"If we have a 32-bit register, and we have to copy the contents of AX into BX, which command is used?","c":null,"o":["Mov BX, AX","Mov AX, BX","Mov BX, AX, R1","Mov R1, BX, AX"],"a":0,"t":null,"e":"In Intel assembly syntax (MOV destination, source), `Mov BX, AX` copies the contents of AX into destination register BX.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":860537,"s":"mine-ca","n":"45","q":"Suppose we need to move contents of AX into memory with address 489HC (given in exam as 'into BX with address 489HC'):","c":null,"o":["Mov BX, AX","Mov AX, [BX]","Mov [489HC], AX","Mov AX, [489HC]"],"a":2,"t":null,"e":"Square brackets `[489HC]` denote a direct memory destination address, so `Mov [489HC], AX` stores AX into address 489HC.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":919962,"s":"mine-ca","n":"46","q":"`Move AL, 'A12C'` — This command means:","c":null,"o":["Copy the register AL contents into memory address 'A12C'.","Move the immediate address 'A12C' into register AL.","Copy the immediate value 'A12C' into register AL.","Move the address 'A12C' into register AL."],"a":2,"t":null,"e":"Without brackets around the literal operand, it represents an immediate value copied directly into register AL.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":588992,"s":"mine-ca","n":"47","q":"Which one of these instructions can describe the 'subi' category?","c":null,"o":["ADD AX, -3","Subi AX, -3","Sub AX, -3","ADDI AX, -3"],"a":3,"t":null,"e":"Subtracting an immediate value is implemented in RISC architectures using Add Immediate with a negative constant (`ADDI AX, -3`).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":660738,"s":"mine-ca","n":"48","q":"Assume that the address space is in the range of [0–512] (512 locations), the address bus width is:","c":null,"o":["9 bits","8 bits","10 bits","512 bits"],"a":0,"t":null,"e":"Since 2⁹ = 512, addressing 512 distinct memory locations requires a 9-bit address bus (if address 512 itself is included, 10 bits).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":315248,"s":"mine-ca","n":"49","q":"In the fetch operation, which one of these registers holds its contents without change?","c":null,"o":["AL","IP","AC","PC"],"a":1,"t":null,"e":"Marked as B (IP) in the provided exam key (note: in standard fetch cycles, general data registers like AL/AC remain unchanged while PC/IP increments).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":601568,"s":"mine-ca","n":"50","q":"Instruction Register opcode is the most significant bits of the instruction that make up the ________.","c":null,"o":["Opcodes","Operands","Addresses","Instructions"],"a":0,"t":null,"e":"The most significant bits (MSBs) of a machine instruction word encode the Operation Code (Opcode).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":961287,"s":"mine-ca","n":"51","q":"We have an Intel Multi-Core providing 8 cores and 24 threads. During program runtime, we observed a slight delay. Which part can help reduce delay time?","c":null,"o":["DRAM refreshment technique","Quality of capacitors","Improve Flip-Flop","The way used to read instruction"],"a":3,"t":null,"e":"Optimizing the instruction fetch/read mechanism (e.g., pipelining, prefetching, instruction caching) reduces instruction execution delay.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":234056,"s":"mine-ca","n":"52","q":"In the equation: Time/Program = (Time/Cycle) × (Cycles/Instruction) × (Instructions/Program), the CISC approach targets which part?","c":null,"o":["Time / Cycle","Cycles / Instruction","Instructions / Program","Instructions / Program and Cycles / Instruction"],"a":2,"t":null,"e":"CISC uses rich, complex instructions so each instruction does more work, minimizing total Instructions per Program.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":209606,"s":"mine-ca","n":"53","q":"In the equation: Time/Program = (Time/Cycle) × (Cycles/Instruction) × (Instructions/Program), the RISC approach targets which part?","c":null,"o":["Time / Cycle","Instructions / Program","Time / Cycle and Instructions / Program","Cycles / Instruction"],"a":3,"t":null,"e":"RISC uses simplified fixed-length instructions designed to execute in a single clock cycle, minimizing Cycles per Instruction (CPI ≈ 1).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":330504,"s":"mine-ca","n":"54","q":"An operand CANNOT be fetched from:","c":null,"o":["Memory","Immediate","Register","Processor"],"a":3,"t":null,"e":"Operands come from immediate fields in the instruction, CPU registers, main memory, or I/O ports—not generically from 'processor'.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":322906,"s":"mine-ca","n":"55","q":"What are the contents of register R1 after executing: `LDR r0, [2046]` ; `STR r0, AX` ; `LDR r1, r0` ; `STR r1, r2` (Where [2046] = 'AAA', AX → 46HD, r2 → 5872)?","c":null,"o":["5872","46HD","AAA","2046"],"a":1,"t":null,"e":"Highlighted as B (46HD) in the provided 2022 exam sheet key.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":837642,"s":"mine-ca","n":"56","q":"In computer architecture, the quality of manufacture of DRAM is significant to adjust refreshment time.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True — DRAM cells rely on tiny capacitors that leak charge; manufacturing quality determines charge retention and required refresh intervals.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":463747,"s":"mine-ca","n":"57","q":"The performance of any processor is generally measured by the time taken to read instructions from memory and write them into a register.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Highlighted as A (True) in the 2022 exam sheet key.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":290021,"s":"mine-ca","n":"58","q":"In a D flip-flop, when Q(t) = 0 and D = 1, this case is called reset.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — When D = 1, the next state Q(t+1) becomes 1, which is the SET state (D = 0 is RESET).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":137586,"s":"mine-ca","n":"59","q":"In a J-K flip-flop, when J = 1 and K = 0, this case is called reset.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — J = 1, K = 0 sets Q(t+1) = 1 (SET state); J = 0, K = 1 is the RESET state.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":462153,"s":"mine-ca","n":"60","q":"In a J-K flip-flop, when J = 1, K = 1, and Q = 0, the output exchanges (toggles) to 1.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True — When J = 1 and K = 1, the J-K flip-flop operates in toggle mode, inverting Q from 0 to 1.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":554490,"s":"mine-ca","n":"61","q":"In a T flip-flop, when Q(t) = 0 and T = 1, the output will be 0.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — When T = 1, the T flip-flop toggles its current state, so Q(t+1) becomes 1.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":682590,"s":"mine-ca","n":"62","q":"Instruction Set Architecture (ISA) is a part of the processor architecture and has a group of commands implemented into the processor's microcontroller.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — Commands are implemented in the processor's microarchitecture (not microcontroller).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":215894,"s":"mine-ca","n":"63","q":"The primary goal of CISC architecture is to complete a task in as excessive lines of assembly as possible.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — CISC aims to complete a task in as FEW lines of assembly as possible (not excessive).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":362782,"s":"mine-ca","n":"64","q":"RISC processors only use simple instructions that can be executed within one clock cycle.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True — RISC relies on a reduced set of uniform, simple instructions designed for single-cycle execution.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":347190,"s":"mine-ca","n":"65","q":"RISC is a pipelined architecture while CISC is a non-pipelined architecture.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True (per course exam key) — RISC was specifically designed around uniform instruction lengths to enable efficient instruction pipelining.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":577172,"s":"mine-ca","n":"66","q":"The move operation does not belong to the arithmetic operations family and therefore uses $zero to overcome this shortage.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True — In MIPS/RISC, `move $rd, $rs` is implemented as a pseudo-instruction using `add $rd, $rs, $zero`.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2022 — Assembly, Performance Equation, Flip-Flops & RISC/CISC"},{"i":640555,"s":"mine-ca","n":"67","q":"According to the J-K flip-flop state (J = 1, K = 0 in the reference figure), the state is:","c":null,"o":["setting","reset","No change","change"],"a":0,"t":null,"e":"J = 1, K = 0 forces the output Q to 1, which corresponds to the setting (SET) state.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":698437,"s":"mine-ca","n":"68","q":"According to a J-K flip-flop, when the state is 'change' (J = 1, K = 1), Q will be:","c":null,"o":["0","invert","1","Q = input J"],"a":1,"t":null,"e":"When both J = 1 and K = 1, the J-K flip-flop toggles, inverting its previous output (Q' = ¬Q).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":990227,"s":"mine-ca","n":"69","q":"________ contains a word to be stored in memory or sent to the I/O unit, or is used to receive a word from memory or from the I/O unit.","c":null,"o":["MAR","MBR","IBR","IAR"],"a":1,"t":null,"e":"The Memory Buffer Register (MBR, also called MDR) buffers data words moving between the CPU and main memory or I/O.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":655704,"s":"mine-ca","n":"70","q":"Backward Compatibility means new software can run on existing older hardware (e.g., new software written with SSE2 runs on an older processor that does not support SSE2).","c":null,"o":["True","False"],"a":1,"t":null,"e":"False — Backward compatibility means newer hardware can run older software, not vice versa.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":651117,"s":"mine-ca","n":"71","q":"In Direct Addressing Mode, what does the instruction specify?","c":null,"o":["The actual data value to be operated on","A register that contains the data value","The address of the data in memory","The address of another address that points to the data"],"a":2,"t":null,"e":"In direct addressing, the operand field directly contains the effective memory address of the data.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":962413,"s":"mine-ca","n":"72","q":"Which of the following is an advantage of Indirect Addressing Mode?","c":null,"o":["It reduces the number of memory accesses","It provides access to a limited memory range","It allows for more flexible and dynamic data access","It requires fewer CPU cycles to execute"],"a":2,"t":null,"e":"Indirect addressing supports pointers and dynamic data structures, expanding the addressable memory space beyond instruction field limits.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":301389,"s":"mine-ca","n":"73","q":"What is the primary difference between Direct Addressing Mode and Indirect Addressing Mode?","c":null,"o":["Direct addressing accesses data directly from CPU registers, while indirect addressing accesses data from I/O devices.","Direct addressing specifies the memory address of the data, while indirect addressing specifies the address of a pointer that contains the memory address.","Direct addressing is slower than indirect addressing.","Indirect addressing always requires fewer instructions than direct addressing."],"a":1,"t":null,"e":"Direct mode gives the data's memory address directly; indirect mode gives the address of a pointer storing the target memory address.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":852571,"s":"mine-ca","n":"74","q":"Why is Silicon (Si) preferred over Germanium (Ge) in semiconductor devices for electronic circuits?","c":null,"o":["Silicon is more expensive than Germanium.","Germanium is more abundant than Silicon.","Silicon has a higher band gap, making it less sensitive to temperature changes.","Silicon is less efficient in conducting electricity compared to Germanium."],"a":2,"t":null,"e":"Silicon's wider energy band gap (~1.1 eV vs. ~0.67 eV for Ge) makes it far more thermally stable with lower leakage current.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":508205,"s":"mine-ca","n":"75","q":"Which of the following is an advantage of using Silicon (Si) over Germanium (Ge) in semiconductor technology?","c":null,"o":["Silicon can operate at higher temperatures without leakage current issues.","Germanium has better mechanical strength than Silicon.","Silicon has a lower melting point than Germanium.","Germanium forms more stable oxides than Silicon."],"a":0,"t":null,"e":"Silicon tolerates higher operating temperatures (~150°C+) with minimal reverse leakage current and forms a stable native SiO₂ insulator.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":407515,"s":"mine-ca","n":"76","q":"Computer Design refers to the operational units and their interconnections that realize the architectural specifications. For example, whether a multiply instruction is available is an architecture issue; how it is implemented is a computer organization issue.","c":null,"o":["True","False"],"a":1,"t":null,"e":"False (marked in red in the 2024 key) — Operational units and interconnections define Computer Organization, whereas Computer Design encompasses both architecture and organization.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":632865,"s":"mine-ca","n":"77","q":"Which of the following best describes the difference between ISA and Microarchitecture?","c":null,"o":["ISA provides the abstract model of a computer that includes supported instructions, while microarchitecture implements the ISA at the hardware level.","ISA defines the physical design of the processor, while microarchitecture specifies the software instructions.","ISA specifies the circuit design, and microarchitecture handles input/output operations.","ISA and microarchitecture are interchangeable terms in computer architecture."],"a":0,"t":null,"e":"ISA is the programmer-visible abstract interface (instructions, registers, addressing modes), while microarchitecture is its physical hardware implementation.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":535296,"s":"mine-ca","n":"78","q":"Which feature of Instruction Set Architecture (ISA) has a significant impact on the design of the microarchitecture?","c":null,"o":["The number of cache levels","The clock speed of the processor","The manufacturing process technology used","The type and number of addressing modes available"],"a":3,"t":null,"e":"The variety and complexity of addressing modes directly govern instruction decoding, datapath complexity, and pipeline design.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":503189,"s":"mine-ca","n":"79","q":"The basic function performed by a computer is execution of a program, which consists of a set of instructions stored in memory. Two steps of the Instruction Cycle are: Fetch and Execute.","c":null,"o":["True","False"],"a":0,"t":null,"e":"True — At its most fundamental level, the instruction cycle repeatedly fetches an instruction from memory and executes it.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":349231,"s":"mine-ca","n":"80","q":"Which one of these statements is NOT included in the Fetch Cycle?","c":null,"o":["Program Counter (PC) holds address of next instruction to fetch.","Instruction loaded into Instruction Register (IR).","Processor fetches instruction from memory location pointed to by PC.","Data/instruction transfer between CPU and main memory"],"a":3,"t":null,"e":"General data transfers between CPU and main memory occur during the Execute Cycle rather than the Fetch Cycle.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":304689,"s":"mine-ca","n":"81","q":"What is the main function of the Address Bus in a computer system?","c":null,"o":["To specify the address of the memory location being accessed by the CPU","To transfer control signals between the CPU and other devices","To carry the actual data between the processor and memory","To synchronize the clock signals across all system components"],"a":0,"t":null,"e":"The unidirectional Address Bus carries memory or I/O port addresses generated by the CPU.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":993808,"s":"mine-ca","n":"82","q":"Which of the following signals is typically carried by the Control Bus in a microprocessor system?","c":null,"o":["Memory read and memory write signals","Data values being processed","The address of the I/O device","The width of the data bus"],"a":0,"t":null,"e":"The Control Bus transmits timing and command signals such as Memory Read, Memory Write, I/O Read/Write, and Interrupt Request.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":425142,"s":"mine-ca","n":"83","q":"Which of the following best describes the purpose of an interrupt vector in a computer system?","c":null,"o":["It stores the priority levels of all interrupts in the system.","It determines the execution speed of the interrupt handler.","It holds the data values that need to be processed by the CPU during an interrupt.","It contains the address of the interrupt service routine (ISR) for a specific interrupt."],"a":3,"t":null,"e":"An interrupt vector points directly to the starting memory address of the corresponding Interrupt Service Routine (ISR).","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":350111,"s":"mine-ca","n":"84","q":"In an interrupt system, how does the CPU identify the correct interrupt service routine (ISR) to execute?","c":null,"o":["The CPU polls all devices to find the interrupt source.","The CPU uses a fixed address in memory for all ISRs.","The device sends an interrupt request along with an interrupt vector containing the ISR address.","The CPU ignores the interrupt and continues normal execution."],"a":2,"t":null,"e":"In vectored interrupt systems, the interrupting device supplies an interrupt vector/code that indexes directly into the ISR address table.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":982553,"s":"mine-ca","n":"85","q":"Which one of these is NOT included in lexical analysis in a compiler?","c":null,"o":["Pattern","Lexeme","Token","Parser"],"a":3,"t":null,"e":"Patterns, lexemes, and tokens belong to lexical analysis (the scanner); the Parser performs syntax analysis in the next phase.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":812241,"s":"mine-ca","n":"86","q":"When an interrupt is detected by the processor, what is the correct sequence of operations that the processor typically performs?","c":null,"o":["Save the context, process the interrupt, set the program counter (PC) to the interrupt handler, and restore the context.","Suspend the current program, set the program counter (PC) to the interrupt handler, process the interrupt, save the context, and restore the context.","Suspend the current program, save the context, set the program counter (PC) to the interrupt handler, process the interrupt, and restore the context.","Process the interrupt immediately without saving the context and then continue with the interrupted program."],"a":2,"t":null,"e":"The CPU suspends the current program, saves registers/PC context onto the stack, loads the ISR address into PC, runs the ISR, and restores context.","note":null,"img":null,"src":"CA Interactive Bank · Midterm 2024 — Flip-Flops, Semiconductors, ISA, Buses & Interrupts"},{"i":154137,"s":"lec-1","n":"1","q":"In a combinational circuit, the output depends on:","c":null,"o":["The present input only","The present input and the past output","The clock signal only","The stored memory content only"],"a":0,"t":null,"e":"A combinational circuit has no memory, so its output is a function of the present input only.","note":null,"img":null,"src":"Written for you · Q1","l":1,"sl":10,"slL":1,"slp":10},{"i":481925,"s":"lec-1","n":"2","q":"Which circuit has a memory element?","c":null,"o":["Half adder","Full adder","Multiplexer","Flip-flop"],"a":3,"t":null,"e":"Flip-flops, counters and registers are sequential circuits because they hold state. Adders and multiplexers are combinational.","note":null,"img":null,"src":"Written for you · Q2","l":1,"sl":10,"slL":1,"slp":10},{"i":960065,"s":"lec-1","n":"3","q":"A sequential circuit requires a clock signal.","c":null,"o":["True","False"],"a":0,"t":null,"e":"The slide lists the clock signal as required for sequential circuits and not applied in combinational ones.","note":null,"img":null,"src":"Written for you · Q3","l":1,"sl":10,"slL":1,"slp":10},{"i":745787,"s":"lec-1","n":"4","q":"The output of a sequential circuit depends on:","c":null,"o":["The present input only","The present input and the past output","The past output only","Neither input nor output"],"a":1,"t":null,"e":"The memory feeds the earlier state back, so the output depends on the present input and the past output.","note":null,"img":null,"src":"Written for you · Q4","l":1,"sl":10,"slL":1,"slp":10},{"i":252574,"s":"lec-1","n":"5","q":"Which of these is an example of a combinational circuit?","c":null,"o":["Counter","Register","Full adder","Flip-flop"],"a":2,"t":null,"e":"Half adder, full adder and multiplexer are the slide's combinational examples.","note":null,"img":null,"src":"Written for you · Q5","l":1,"sl":10,"slL":1,"slp":10},{"i":385732,"s":"lec-1","n":"6","q":"Combinational circuits contain memory elements.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Memory is absent in combinational circuits and present in sequential ones.","note":null,"img":null,"src":"Written for you · Q6","l":1,"sl":10,"slL":1,"slp":10},{"i":965815,"s":"lec-1","n":"7","q":"Combinational and sequential circuits are the low-level building blocks of:","c":null,"o":["A digital computer","An operating system","A compiler","A network protocol"],"a":0,"t":null,"e":"The slide says they are used to create simple digital systems, the low-level blocks of a digital computer.","note":null,"img":null,"src":"Written for you · Q7","l":1,"sl":9,"slL":1,"slp":9},{"i":160066,"s":"lec-1","n":"8","q":"Simple digital systems are usually described by:","c":null,"o":["The registers they contain and the operations they perform","Their colour and size","Only their clock speed","Only their memory capacity"],"a":0,"t":null,"e":"They are characterised by their registers and the operations performed on them.","note":null,"img":null,"src":"Written for you · Q8","l":1,"sl":9,"slL":1,"slp":9},{"i":564117,"s":"lec-1","n":"9","q":"The operations performed on the data in registers are called:","c":null,"o":["Microoperations","Macro instructions","Interrupts","Buses"],"a":0,"t":null,"e":"Shift, load, clear and increment are examples of microoperations.","note":null,"img":null,"src":"Written for you · Q9","l":1,"sl":12,"slL":1,"slp":12},{"i":118512,"s":"lec-1","n":"10","q":"Which of these is NOT given as an example of a microoperation built into registers?","c":null,"o":["Shift","Load","Clear","Compile"],"a":3,"t":null,"e":"The slide lists shift, load, clear and increment.","note":null,"img":null,"src":"Written for you · Q10","l":1,"sl":12,"slL":1,"slp":12},{"i":693737,"s":"lec-1","n":"11","q":"A microoperation is an elementary operation performed during:","c":null,"o":["One clock pulse","One complete program","One instruction cycle of a whole OS","One disk access"],"a":0,"t":null,"e":"The slide defines it as performed during one clock pulse on information in one or more registers.","note":null,"img":null,"src":"Written for you · Q11","l":1,"sl":13,"slL":1,"slp":13},{"i":978779,"s":"lec-1","n":"12","q":"In the notation R <- f(R, R), what can f be?","c":null,"o":["Shift, load, clear, increment, add, subtract, complement, and, or, xor","Only add","Only load","Only a memory address"],"a":0,"t":null,"e":"The slide lists these functions for f.","note":null,"img":null,"src":"Written for you · Q12","l":1,"sl":13,"slL":1,"slp":13},{"i":515888,"s":"lec-1","n":"13","q":"The organization of a digital system is defined by:","c":null,"o":["Its registers, its set of microoperations and the control signals that start them","Its price","Its operating system","Its screen size"],"a":0,"t":null,"e":"The slide names the set of registers, the microoperations set and the control signals.","note":null,"img":null,"src":"Written for you · Q13","l":1,"sl":14,"slL":1,"slp":14},{"i":659788,"s":"lec-1","n":"14","q":"Viewing a digital system through its registers, the data transformations in them and the transfers between them is called:","c":null,"o":["Register transfer level","Gate level","Network level","Application level"],"a":0,"t":null,"e":"That is the register transfer level.","note":null,"img":null,"src":"Written for you · Q14","l":1,"sl":15,"slL":1,"slp":15},{"i":619694,"s":"lec-1","n":"15","q":"Register transfer language is:","c":null,"o":["A symbolic notation for describing microoperations","A high-level programming language for web pages","A network protocol","A type of memory"],"a":0,"t":null,"e":"It is a symbolic language used to describe the sequence of microoperations and the internal organization of digital computers.","note":null,"img":null,"src":"Written for you · Q15","l":1,"sl":16,"slL":1,"slp":16},{"i":188675,"s":"lec-1","n":"16","q":"Register transfer language can also help in the design of digital systems.","c":null,"o":["True","False"],"a":0,"t":null,"e":"The slide says it can facilitate the design process.","note":null,"img":null,"src":"Written for you · Q16","l":1,"sl":16,"slL":1,"slp":16},{"i":728468,"s":"lec-2","n":"1","q":"To connect n registers completely, how many lines are needed?","c":null,"o":["n(n-1)","n","2n","n+1"],"a":0,"t":null,"e":"Every register needs a line to each of the other n-1 registers, giving n(n-1) lines.","note":null,"img":null,"src":"Written for you · Q1","l":2,"sl":4,"slL":2,"slp":4},{"i":903304,"s":"lec-2","n":"2","q":"The cost of fully connecting n registers is:","c":null,"o":["O(n^2)","O(n)","O(log n)","O(1)"],"a":0,"t":null,"e":"n(n-1) grows with n squared, so it is O(n^2) and unrealistic for large systems.","note":null,"img":null,"src":"Written for you · Q2","l":2,"sl":4,"slL":2,"slp":4},{"i":877320,"s":"lec-2","n":"3","q":"What is used instead of fully connecting all registers?","c":null,"o":["A bus with control circuits to select source and destination","More memory","A faster clock","A larger ALU"],"a":0,"t":null,"e":"One centralized set of circuits, the bus, plus control circuits choosing source and destination.","note":null,"img":null,"src":"Written for you · Q3","l":2,"sl":4,"slL":2,"slp":4},{"i":960611,"s":"lec-2","n":"4","q":"A bus is:","c":null,"o":["A group of wires carrying information from any of several sources to any of several destinations","A type of register","A memory chip","A clock generator"],"a":0,"t":null,"e":"That is the slide's definition.","note":null,"img":null,"src":"Written for you · Q4","l":2,"sl":5,"slL":2,"slp":5},{"i":976337,"s":"lec-2","n":"5","q":"The operation BUS <- R means:","c":null,"o":["Data flows from register R to the bus","Data flows from the bus into R","R is cleared","R is incremented"],"a":0,"t":null,"e":"BUS <- R is a transfer from a register to the bus.","note":null,"img":null,"src":"Written for you · Q5","l":2,"sl":5,"slL":2,"slp":5},{"i":202674,"s":"lec-2","n":"6","q":"In the multiplexer-based bus for four registers, each bit of the bus uses:","c":null,"o":["A 4x1 multiplexer","A 2x4 decoder","A flip-flop","A tri-state buffer only"],"a":0,"t":null,"e":"The slide's diagram uses one 4x1 MUX per bit with select lines x and y.","note":null,"img":null,"src":"Written for you · Q6","l":2,"sl":5,"slL":2,"slp":5},{"i":371897,"s":"lec-2","n":"7","q":"To load the bus data into one chosen register, the slide uses:","c":null,"o":["A 2x4 decoder driving the Load inputs","A 4x1 multiplexer","A shift register","An adder"],"a":0,"t":null,"e":"The decoder's outputs D0-D3 enable the load of one of R0-R3.","note":null,"img":null,"src":"Written for you · Q7","l":2,"sl":6,"slL":2,"slp":6},{"i":322878,"s":"lec-2","n":"8","q":"A three-state buffer with control input C=1 gives:","c":null,"o":["Output Y = A","High impedance","Always 0","Always 1"],"a":0,"t":null,"e":"Output Y=A if C=1 and high impedance if C=0.","note":null,"img":null,"src":"Written for you · Q8","l":2,"sl":6,"slL":2,"slp":6},{"i":438080,"s":"lec-2","n":"9","q":"A three-state buffer with control input C=0 gives:","c":null,"o":["High impedance","Output Y = A","Output 1","Output 0"],"a":0,"t":null,"e":"With C=0 the buffer is disconnected from the bus (high impedance).","note":null,"img":null,"src":"Written for you · Q9","l":2,"sl":6,"slL":2,"slp":6},{"i":951616,"s":"lec-2","n":"10","q":"Why are three-state buffers used on a bus line?","c":null,"o":["So only the selected register drives the line while the others are disconnected","To store data","To speed up the clock","To count pulses"],"a":0,"t":null,"e":"Only one buffer is enabled at a time, the rest are in high impedance.","note":null,"img":null,"src":"Written for you · Q10","l":2,"sl":6,"slL":2,"slp":6},{"i":294813,"s":"lec-2","n":"11","q":"R2 <- R1 and BUS <- R1, R2 <- BUS describe the same transfer. In the first form the bus is:","c":null,"o":["Implicit","Explicit","Absent from the computer","Faulty"],"a":0,"t":null,"e":"The first form does not mention the bus, the second one names it explicitly.","note":null,"img":null,"src":"Written for you · Q11","l":2,"sl":7,"slL":2,"slp":7},{"i":265350,"s":"lec-4","n":"1","q":"The four types of computer system microoperations are:","c":null,"o":["Register transfer, arithmetic, logic and shift","Read, write, fetch and store","Input, output, memory and control","Add, move, jump and call"],"a":0,"t":null,"e":"Slide 4 lists register transfer, arithmetic, logic and shift microoperations.","note":null,"img":null,"src":"Written for you · Q1","l":4,"sl":4,"slL":4,"slp":4},{"i":947889,"s":"lec-4","n":"2","q":"Which is a basic arithmetic microoperation?","c":null,"o":["Increment","Selective set","Mask","Insert"],"a":0,"t":null,"e":"Basic arithmetic microoperations: addition, subtraction, increment, decrement.","note":null,"img":null,"src":"Written for you · Q2","l":4,"sl":5,"slL":4,"slp":5},{"i":277841,"s":"lec-4","n":"3","q":"The microoperation R3 <- R1 + R2 means:","c":null,"o":["The contents of R1 plus R2 are transferred to R3","R3 is added to R1 and R2","R1 and R2 are ORed into R3","R3 is cleared"],"a":0,"t":null,"e":"Slide 5 summary table: R3 <- R1 + R2.","note":null,"img":null,"src":"Written for you · Q3","l":4,"sl":5,"slL":4,"slp":5},{"i":428530,"s":"lec-4","n":"4","q":"The microoperation R2 <- R2' + 1 gives:","c":null,"o":["The 2's complement (negate) of R2","The 1's complement of R2","R2 incremented","R2 cleared"],"a":0,"t":null,"e":"Slide 5: R2' is the complement, adding 1 gives the 2's complement.","note":null,"img":null,"src":"Written for you · Q4","l":4,"sl":5,"slL":4,"slp":5},{"i":623438,"s":"lec-4","n":"5","q":"R3 <- R1 + R2' + 1 performs:","c":null,"o":["Subtraction (R1 minus R2)","Addition","Increment","Decrement"],"a":0,"t":null,"e":"Adding the 2's complement of R2 is subtraction.","note":null,"img":null,"src":"Written for you · Q5","l":4,"sl":5,"slL":4,"slp":5},{"i":430724,"s":"lec-4","n":"6","q":"A binary incrementer is built from:","c":null,"o":["Half adders","Multiplexers only","Flip-flops only","Decoders"],"a":0,"t":null,"e":"Slide 6 shows the binary incrementer made of half adders.","note":null,"img":null,"src":"Written for you · Q6","l":4,"sl":6,"slL":4,"slp":6},{"i":457410,"s":"lec-4","n":"7","q":"In the binary adder-subtractor, the mode input M selects:","c":null,"o":["Addition or subtraction","Left or right shift","Read or write","Set or clear"],"a":0,"t":null,"e":"Slide 6: M = 0 adds, M = 1 subtracts.","note":null,"img":null,"src":"Written for you · Q7","l":4,"sl":6,"slL":4,"slp":6},{"i":873066,"s":"lec-4","n":"8","q":"Logic microoperations are bit-wise, which means they:","c":null,"o":["Work on each bit of the data individually","Work on whole words as one number","Only work on the sign bit","Only work on carries"],"a":0,"t":null,"e":"Slide 8: logic microoperations treat bits individually.","note":null,"img":null,"src":"Written for you · Q8","l":4,"sl":8,"slL":4,"slp":8},{"i":673942,"s":"lec-4","n":"9","q":"Which four logic operations do most systems actually implement?","c":null,"o":["AND, OR, XOR, complement (NOT)","NAND, NOR, XNOR, shift","ADD, SUB, MUL, DIV","SET, CLEAR, MASK, INSERT only"],"a":0,"t":null,"e":"Slide 8: most systems implement AND, OR, XOR and complement; the others are built from these.","note":null,"img":null,"src":"Written for you · Q9","l":4,"sl":8,"slL":4,"slp":8},{"i":618437,"s":"lec-4","n":"10","q":"How many different logic functions exist for two binary variables?","c":null,"o":["16","4","8","32"],"a":0,"t":null,"e":"Slide 9: 2^(2^n) with n = 2 gives 16.","note":null,"img":null,"src":"Written for you · Q10","l":4,"sl":9,"slL":4,"slp":9},{"i":671084,"s":"lec-4","n":"11","q":"With n binary variables, the number of logic functions is:","c":null,"o":["2^(2^n)","2n","n^2","2^n"],"a":0,"t":null,"e":"Slide 9: 2 to the power 2^n.","note":null,"img":null,"src":"Written for you · Q11","l":4,"sl":9,"slL":4,"slp":9},{"i":325831,"s":"lec-4","n":"12","q":"In the 4x1 multiplexer hardware for logic microoperations, S1 S0 = 00 selects:","c":null,"o":["AND","OR","XOR","Complement"],"a":0,"t":null,"e":"Slide 10 function table: 00 AND, 01 OR, 10 XOR, 11 complement.","note":null,"img":null,"src":"Written for you · Q12","l":4,"sl":10,"slL":4,"slp":10},{"i":259599,"s":"lec-4","n":"13","q":"In the same circuit, S1 S0 = 11 gives:","c":null,"o":["F = A' (complement)","F = A AND B","F = A OR B","F = A XOR B"],"a":0,"t":null,"e":"Slide 10 function table.","note":null,"img":null,"src":"Written for you · Q13","l":4,"sl":10,"slL":4,"slp":10},{"i":605778,"s":"lec-4","n":"14","q":"Selective set is performed with:","c":null,"o":["A <- A OR B","A <- A AND B","A <- A XOR B","A <- A AND B'"],"a":0,"t":null,"e":"Slide 12: bits of A where B is 1 are set to 1.","note":null,"img":null,"src":"Written for you · Q14","l":4,"sl":12,"slL":4,"slp":12},{"i":107808,"s":"lec-4","n":"15","q":"Given A = 1100 and B = 1010, selective set gives:","c":null,"o":["1110","1000","0110","0100"],"a":0,"t":null,"e":"1100 OR 1010 = 1110 (slide 12).","note":null,"img":null,"src":"Written for you · Q15","l":4,"sl":12,"slL":4,"slp":12},{"i":939670,"s":"lec-4","n":"16","q":"Selective complement is performed with:","c":null,"o":["A <- A XOR B","A <- A OR B","A <- A AND B","A <- A AND B'"],"a":0,"t":null,"e":"Slide 13: XOR flips the bits where B is 1.","note":null,"img":null,"src":"Written for you · Q16","l":4,"sl":13,"slL":4,"slp":13},{"i":632388,"s":"lec-4","n":"17","q":"Given A = 1100 and B = 1010, selective complement gives:","c":null,"o":["0110","1110","1000","0100"],"a":0,"t":null,"e":"1100 XOR 1010 = 0110 (slide 13).","note":null,"img":null,"src":"Written for you · Q17","l":4,"sl":13,"slL":4,"slp":13},{"i":196929,"s":"lec-4","n":"18","q":"Selective clear is performed with:","c":null,"o":["A <- A AND B'","A <- A OR B","A <- A XOR B","A <- A AND B"],"a":0,"t":null,"e":"Slide 14: bits of A where B is 1 are cleared to 0.","note":null,"img":null,"src":"Written for you · Q18","l":4,"sl":14,"slL":4,"slp":14},{"i":708288,"s":"lec-4","n":"19","q":"Given A = 1100 and B = 1010, selective clear gives:","c":null,"o":["0100","1000","1110","0110"],"a":0,"t":null,"e":"1100 AND NOT(1010) = 1100 AND 0101 = 0100 (slide 14).","note":null,"img":null,"src":"Written for you · Q19","l":4,"sl":14,"slL":4,"slp":14},{"i":341295,"s":"lec-4","n":"20","q":"The mask operation is performed with:","c":null,"o":["A <- A AND B","A <- A OR B","A <- A XOR B","A <- A AND B'"],"a":0,"t":null,"e":"Slide 15.","note":null,"img":null,"src":"Written for you · Q20","l":4,"sl":15,"slL":4,"slp":15},{"i":925258,"s":"lec-4","n":"21","q":"Given A = 1100 and B = 1010, the mask operation gives:","c":null,"o":["1000","1110","0110","0100"],"a":0,"t":null,"e":"1100 AND 1010 = 1000 (slide 15).","note":null,"img":null,"src":"Written for you · Q21","l":4,"sl":15,"slL":4,"slp":15},{"i":187158,"s":"lec-4","n":"22","q":"In a mask operation, a bit of A is cleared when the matching bit of B is:","c":null,"o":["0","1","Either 0 or 1","The same as A"],"a":0,"t":null,"e":"Slide 15: where B is 0 the bit of A becomes 0; where B is 1 it is unchanged.","note":null,"img":null,"src":"Written for you · Q22","l":4,"sl":15,"slL":4,"slp":15},{"i":300275,"s":"lec-4","n":"23","q":"For A = 1100 and B = 1010, the clear operation shown on the slide (A XOR B) gives:","c":null,"o":["0110","0100","1000","1110"],"a":0,"t":null,"e":"Slide 16: bits in A and B that are the same are cleared to 0, others are set; 1100 XOR 1010 = 0110.","note":null,"img":null,"src":"Written for you · Q23","l":4,"sl":16,"slL":4,"slp":16},{"i":529132,"s":"lec-4","n":"24","q":"An insert operation is done with:","c":null,"o":["A mask (AND) to clear the target bits, then an OR to put in the new bits","An XOR followed by a shift","Two OR operations","A complement followed by an AND"],"a":0,"t":null,"e":"Slide 17.","note":null,"img":null,"src":"Written for you · Q24","l":4,"sl":17,"slL":4,"slp":17},{"i":109724,"s":"lec-4","n":"25","q":"To insert 1010 into the low four bits of A = 1101 1000 1011 0001, the result is:","c":null,"o":["1101 1000 1011 1010","1101 1000 1011 0000","1010 1000 1011 0001","1101 1000 1011 0001"],"a":0,"t":null,"e":"Clear the low 4 bits (AND 1111 1111 1111 0000), then OR 0000 0000 0000 1010 (slide 17).","note":null,"img":null,"src":"Written for you · Q25","l":4,"sl":17,"slL":4,"slp":17},{"i":116215,"s":"lec-4","n":"26","q":"For the insert example, the mask used in the first step is:","c":null,"o":["1111 1111 1111 0000","0000 0000 0000 1111","1010 1010 1010 1010","0000 0000 0000 1010"],"a":0,"t":null,"e":"Mask has 0s where the new bits go and 1s elsewhere (slide 17).","note":null,"img":null,"src":"Written for you · Q26","l":4,"sl":17,"slL":4,"slp":17},{"i":817811,"s":"lec-4","n":"27","q":"Selective clear differs from mask in that:","c":null,"o":["Clear zeroes bits where B = 1; mask zeroes bits where B = 0","They are identical","Mask uses OR","Clear uses XOR"],"a":0,"t":null,"e":"Slide 18: clear and mask have opposite selection behaviour.","note":null,"img":null,"src":"Written for you · Q27","l":4,"sl":14,"slL":4,"slp":"L4-14"},{"i":900064,"s":"lec-4","n":"28","q":"Which operation forces specific bits ON?","c":null,"o":["Selective set (OR)","Selective clear","Mask","Selective complement"],"a":0,"t":null,"e":"Slide 18 table: purpose of selective set.","note":null,"img":null,"src":"Written for you · Q28","l":4,"sl":12,"slL":4,"slp":"L4-12"},{"i":519318,"s":"lec-4","n":"29","q":"To flip selected bits of a register, use:","c":null,"o":["XOR (selective complement)","OR","AND","NOT with mask"],"a":0,"t":null,"e":"Slide 20 memory trick.","note":null,"img":null,"src":"Written for you · Q29","l":4,"sl":13,"slL":4,"slp":"L4-13"},{"i":782546,"s":"lec-4","n":"30","q":"To replace part of a register, you:","c":null,"o":["Clear the target field then OR in the new data","Use XOR only","Use OR only","Use two ANDs"],"a":0,"t":null,"e":"Slide 20 memory trick (insert).","note":null,"img":null,"src":"Written for you · Q30","l":4,"sl":17,"slL":4,"slp":"L4-17"},{"i":950000,"s":"ca-oral-m4","n":"1","q":"A hardwired control unit is modified simply by rewriting the contents of a control memory.","c":null,"o":["False","True"],"a":0,"t":null,"e":"غلط: تعديل محتوى الـ control memory خاص بالـ microprogrammed unit. الـ hardwired مبني على بوابات ومنطق ثابت، فأي تعديل فيه محتاج إعادة تصميم للهاردوير.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950001,"s":"ca-oral-m4","n":"2","q":"If D7 = 0 and I = 0, nothing is done at T3 and the memory-reference instruction is executed at T4.","c":null,"o":["False","True"],"a":1,"t":null,"e":"صح: في نموذج Morris Mano، لما D7 = 0 و I = 0 مفيش حاجة بتتعمل عند T3، وتنفيذ تعليمة الذاكرة يبدأ عند T4.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950002,"s":"ca-oral-m4","n":"3","q":"SPA skips the next instruction if AC(15) = 1.","c":null,"o":["False","True"],"a":0,"t":null,"e":"غلط: SPA بتتخطى التعليمة اللي بعدها لو AC(15) = 0 (موجب أو صفر). شرط AC(15) = 1 خاص بتعليمة SNA.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950003,"s":"ca-oral-m4","n":"4","q":"The register-reference instruction HLT is executed by r·B0 and clears the start-stop flip-flop S.","c":null,"o":["False","True"],"a":1,"t":null,"e":"صح: HLT بتتنفذ عند r·B0 وبتصفّر الـ start-stop flip-flop (S ← 0) عشان توقف الحاسب.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950004,"s":"ca-oral-m4","n":"5","q":"CIL is executed as AC ← shl AC, AC(0) ← E, E ← AC(15).","c":null,"o":["False","True"],"a":1,"t":null,"e":"صح: CIL بتدوّر لليسار: AC ← shl AC، و AC(0) ← E، و E ← AC(15).","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950005,"s":"ca-oral-m4","n":"6","q":"BUN loads PC with the effective address in AR: D4T4: PC ← AR, SC ← 0.","c":null,"o":["False","True"],"a":1,"t":null,"e":"صح: BUN قفزة غير مشروطة، وبتتنفذ D4T4: PC ← AR و SC ← 0 في دورة واحدة.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950006,"s":"ca-oral-m4","n":"7","q":"The AND instruction stores the carry out of the operation in E.","c":null,"o":["False","True"],"a":0,"t":null,"e":"غلط: AND عملية منطقية، مفيش carry ومفيش تخزين في E. تخزين الـ carry في E بيحصل في تعليمة ADD (D1T5).","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950007,"s":"ca-oral-m4","n":"8","q":"All processors have exactly the same instruction cycle as the Basic Computer.","c":null,"o":["False","True"],"a":0,"t":null,"e":"غلط: الـ Basic Computer نموذج تعليمي مبسّط. كل معالج حقيقي ليه تصميمه ودورة تعليماته الخاصة، زي الـ pipelining.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950008,"s":"ca-oral-m4","n":"9","q":"The AND instruction is identified by the decoder output D1.","c":null,"o":["False","True"],"a":0,"t":null,"e":"غلط: AND بتقابل خرج الديكودر D0، و D1 خاصة بتعليمة ADD.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null},{"i":950009,"s":"ca-oral-m4","n":"10","q":"STA with indirect addressing needs more clock cycles than STA with direct addressing.","c":null,"o":["False","True"],"a":0,"t":null,"e":"غلط: المباشر وغير المباشر في الـ Basic Computer بياخدوا نفس عدد دورات الساعة (5 دورات، T0–T4) لأن SC مش بيقفز فوق T3 عند I = 0. اللي بيختلف هو عدد مرات الوصول للذاكرة: 2 مقابل 3. مفتاح الإجابة نفسه بيقول إن السؤال ده ممكن يكون متسجل «صح» في تصحيح عام، فخدي بالك من الفرق بين الـ clock cycles والـ memory references.","note":null,"img":null,"src":"CA oral exam - model 4, 27 Dec 2026","l":null}],"img":{},"slides":{"L4-14":"Register Transfer & -operations 41 Logic Microoperations —","L4-12":"Register Transfer & y-operations 39 Logic Microoperations —","L4-13":"Register Transfer & y-operations 40 Logic Microoperations —","L4-17":"Register Transfer & operations 44 Logic Microoperations —","L1-17":"Register Transfer & operations _ 14 Register Transfer Language — DESIGNATION OF REGISTERS * Registers are designated by capital letters, sometimes followed by numbers (e.g., A, R13","L1-16":"Register Transfer & y-operations _ 13 _Register Transfer Language — REGISTER TRANSFER LANGUAGE * Rather than specifying a digital system in words, a specific notation is used, regi","L2-4":"Register Transfer & y-operations _ 22 Register Transfer CONNECTING REGISTRS * Ina digital system with many registers, it is impractical to have data and control lines to directly a","L2-5":"Register Transfer & y-operations 23 - Bus and Memory Transfers _ BUS AND BUS TRANSFER Bus is a path(of a group of wires) over which information is transferred, from any of several "},"idmap":{}};
+<header>
+  <div class="ronmark">RON</div>
+  <h1>🖥️ Computer Architecture</h1>
+  <p>مراجعة الفاينل — ملخص كل محاضرة وأسئلتها</p>
+  <div class="chips"><span class="chip">📚 3 محاضرات</span><span class="chip">🧠 143 سؤال</span><span class="chip">📌 مصدر كل سؤال</span><span class="chip">💾 تقدمك محفوظ</span></div>
+</header>
+<nav id="nav">
+  <button data-go="lec" class="on" onclick="showSec('lec')">المحاضرات</button>
+  <button data-go="banks" onclick="showSec('banks')">البنوك والامتحانات</button>
+  <button data-go="all" onclick="showSec('all')">كل حاجة</button>
+</nav>
+<main id="app"><div class="panel"><span class="dd">Loading your bank…</span></div></main>
+<script id="dz" type="application/gzip-base64">H4sIAAAAAAAC/9V9a3Pk1nXgX7k1lfI0182ZBhr94qzK1UOOJDrzEklZ2vVrwG6QRKYbaAHdw6FTTlm2LCuu/ZBNtio/IJuS7PgR23G5nHzYKuVPcL7ql+x53YsL4IKkSGnV6wenGw1cnHvOueee9/3rW3m0zG9tffuvb8XTW1u35nESbU7CW+1bx9lCvsOXNIMfvfatZbycRXB5e6x2k2WUhZNl/CJSj7bfUvfD5LlqDYdvbcD9+eoQ7lqeRCq2bjvEW87SlToJX+CoeTa5dKwftgWyWTTZ9Axc8M0B1jtZvFxGiTrK0jm+KFP5LJ5GudpUD6PJcpVFyjPQncbLE4Ug0j1qESdJNDVQXWmoEnC+Czj/cwHnf3HA+WXgAhdwwecCLvjigAsK4CbhZpqFs815AWH0MpxrEHslnsM7Ff4MY83TaTRTQVv5A7UTTZTf8fsGQq+jltkqunsUzvISp106wg+/20YU2WtihjyThHMEos5GBg+5So/UzMEbfv1x/5LHbeoF9ceDSx4PaBrvyRwAi72B7wMr5qUVniCi4N/34N8DGOdRNE+zMzWeTrMoz9VedBznsC5V69F4b0OdpLNpTlSfhssQPoRLFecqi8Ipk3pOj9+BAQHXyWo2AxICALdeFxocAEFuAVjhra0OUFXfg/OiW9RnP/pfiuAY71lv42FVKFAdRnFyrMLJBL5E07Y6PYkABL5VJrCD8FnQ7+ypu+rR/dIcQNisgBNoKsUU0kydCvcuU2tCSbqMNLzx/Fh/dMovkl2f/km9tYp/oDya1HY6X6wQlnE2OYmXQqSWBjFXX9OgP1nAOMs4TXKUojMSbvnsofwL/wzw3wV+IAa5tTUY9by+5yKtL6R9x1BKMBImMB96i1pk8TzM4tmZWgE21REgIE7URMMbWvB+o0bYJ4tlPI9/gPSYhBNAKgAPI8zDZIL03l+mGf7G7BLNF7D26FXwBkYt3LSbTJB8eB+SZTJLJ89VvogAGOBnvLT99G2472mWvoinNFyUT7J4QbiehYfRLEdaZQaX8CVOpvEkXEb4fJypo1UywdkK83UrzLfnwEuY5/FxkgM8UZi1Xe9s5avJCdynnm63kWPhzw782YX/j7c3LgPJQixwYZbOgCOTqYF0vXiur3muLzzXHXY73Y6L57qG52LAjuG45dkCZj8D2lsrUBa0kFmWOdCfKQA4O4xoadYZ70JBBXc3yoEN5qTjDOT/drpK6PrT7Q1ixBx2DMK+9cwuPOIWWZcLzBz4P+K5LsPsOFpWRRmutsN0ecICCOmPwidSqSHIV8YHQmhvGPT8oYvQgRB6N3HJlbYKi8u0YGA9w1r5zq2n29+5ZbFDFh3xAtmqERnohDIecLQNeGTC4QX4mixhxeCV8DjSdKxTtmG5P90GygCyGf+VZ3A/Qc5tZNMkegnC1OIV5tOjaAkCkIkYvYwmgPHpV028Yd8L+s5V2iutUpnZUTqbpacoYWGvePzkgHcEmN6E8S1yPAuTHGgGk16eRlFiSTmce6gOV3l9wQrJFApV2Orh9/FDlOqPVrNlvJgBxjJSEOJNIA2sgMPV0ZEhoOdYeWNYKCfzaBlP1MP0GP6+ncRL1YJRN/QuBAAVNyFsM7wRpG2xvO6peQFA3obJlQGAS/jgpAy9Ok5fRFmCMzXoyL9aie2LxPZZYgcisAPhhCAIQGC7OKFf0RGQEVgnOFOLVbZIQS0D/gi16CJJZRBYJ/RBymKPmQVsv7TY6g9wSwQURy/kZ1K5QtztJ/EREKksHvkJ2oALrRNUh0KyyB02ex4BC9dZs4GRxu5ZyWLO72poc57T1AU1XK1IdZq0KC6q9SIOWTWFzeerFgh+tzMYOtlg4GIDm/zVlYGEKMmDOivsLlWIEiU3i0zlYAxOolyESgLQK8EVriW0KtPVkj0GMGTEaiSMIzspvpAvHEcJzg6uTWqSBX52SYBi1Tdt6NXFr3KACOSjZieSH6rTlg9eWyTeSXx8shnPF9EUFV/VejPe/O8bahrnMkdgERq3zfhACWswMo1exIKR/CQEUpIAVXl4FM3OvvINxO+Oej0XvwyFX96E1Qbq/pk6jJe0RRJPTEJcpcEmXCy0ANxR60wypCfhsq8/BPqD1+dPTC2/unYTlZRfANjO4ROBAWt4Fi82QRoseF8SDkoMoIdxgjIO4b2HHAiKCNzRdsOdK4bqqyZIH+T4oO8iyMgs4EgWZlxsTii6SGrplQbcVkhRVHlg1c9X+VKdhIsF2754q77DubbpftB8gM/Dwxm5f6yrJLbhtYeEVlgxIdpu1j0R6d61xUMLpTxUlND4CBQOYwlhmU6DnodqAthtSyA0SXU9m9s5jXOXx60IEPNWomBIaxeMtyUosbQn1N+uUAc0lms0PY7WShXoiSrQ0yzU9bzRyOkJ6tg8hFsiSirLsyO+Fr0/6N1RKFLo9ItZOEGOi7N8+Q2XWl9S0t2WF2qIk8kK5GQIK/dik85N/p0VOR9Kmkvb7Fkv0IQPJ1maWy4tpCYKC5ggk3tabObN7+eJfuWyehD0PKel5nmVzT1E/848RScMbLglFf+0bLZn0SSKX7i4vk7Xt8mHA5KfNfuKX4f39+nyBAk7Jc6ao2AwyqE8bivk6I2bRpN02mjK7fCvuWrJciXrJZnGL+IpevfMRB6i4JgBWvINorCt9ivcdskiDDNU5iYnYRLnczYPM1BIcND10PX1GvZG/Z7TsPP86+8DrFuD0qrX+TQFyoPoK1Z2msXHKE4dvsB9IAVi8Iy2WrDL2cZTgD+YKJLSkFobgys02dJkRtfIf0hf3Lo6LTyRLKmlYd/OWV8E2X03P4N5zHlmBmbgdZgGK+1AtBNia73z4SAFlG0CMzTuSdbe10Fz73X7vlsT87THzSXvCqW3XZhHuS3TlWWraFNFy8IrefJrxjn8ZBz5OCrRrOQFMx6VpORggTe2gVvzVZQr8cnLnqx3WOEbuhFXsRFPBmo0zJm742kMP+PUtZdfZvSVGmAdkNJuMlr+NPKGFgJq8zBERwxyNagzgBFm2zzCYA8LNdV62VZnYHNEAAIOXPemITny+AdR2d2KtESn1mp+iPL2SC9XGhV+vG+J7YpLd5oZ1DfrYPsEJG7sDGd5n4kT/S58dQQioCT+MWSRoiNNM6lsW0T/yUmamt2F7coybNbOc12yP4KZAz4xLtgj4iM6bLq31SN7I/maQhtyn2zI+2xDasqPhqNOxy2ye2XKT0AzzsIZkIppDhp5lgJq2qU1MImzyQpNGdy8YPks0PhBdRY2rS2HcCYyAEYEU7h6XLox0nwvmq4meO/COGAxeIPMvCI/rLW1ixBBxoIfHpDjk6TQ57C7t6tTAoMS/bo0+QzMLvHKkLEtWnnNJYf2Mzlkzqo6DLnUc9vP0GIksCbAd6NBIHIR3YgWaja+Sua5im9vMAi6fuDkrL4V2yVYvnML5v+dWxd53cd6/1bAM3PgRdzHaeXBdi2hmUW4PDkNz9hjAVx6VvgzbEYaGypZDrsxbs3sVCp4BDWBRh8dkoy01hz2DnhOpMApyPf8LouVPMpovYd0G0PlBhl1OqMOkWJX+AFUCONavhmMgqYJoGAdBIg/6Hh9t36vnXevr1jfIacTzs12zvN2SBGX91aIOnWifTeEw7pGl+D4n/5e3aVkhaSVqM8++nvloZnpJw1emQdhEU+w325eOo04DDpVixT0ts1lukkfDNggJ/RaZWXNvLcYDva6OJqREVGAJTMkypuh1n3xBr0u/M9J1aG1eAvX9P2399VnH/6d2gPRGyKq0KarqnZa0JHxagTh3g0zM3atuOiBjgI9DJPjFUqL1t7Bww3eo8IsA9YisgpAsusANJZkvWNNxphWlqW5V+j5eGNrD+79e/oI0mCPHoQvG2uwNvudUWfkzq4p+eXsDZx1nxZnCrj86zl6mmkZsEp2GJElU5fYHP9C582b8TEoVdqXBhf4J7T/98N5hOKRXztuELYE5bZ6DV+NPlzC2Ca66OoAkgOP9T+XD0/c4G1FqkcmxlicpzOx0tENyzMzPKv3k7XQ2AK/Fwydvla/Yy1N/z//MdBeCiSaBE3rZHrA7kbYUKyA+RJJH88xMzInw7am2lv2sl7WmkMsQsMtYPksVSAE1moRSQBfEI1jPeXIiFtBU6xcc5zFLQ7G5Qnzvzm8QmAm9zq9NYCNFFOsgOrRy8lslSOdxOcqu3aKCJin+bKMlbJlQUhKzijmHibLtdDlB/7QnXFVuNqQ11GXBCoRKBh4Rvmnt2Ed/4qAbmdWokwqV8qeCvbNzNB+hiGO4yWMxt4Op2/ebLfLNOU9nvUbK5atmaswXCeUvmHpTZGBlh3yMev9Qhr2d0/OJkBPZGGJ1NEuNE1PE5O75Wakp+XtH7Q50sYk1AZsU8x9EcYE3gpf/d4qnCK7TtQx7DJLNCL1w6ivAfXi5VlbgSSZnlI8DUB2RvHXXjUYdAK3wuf7lvyZ0PI5qjEWqcMWFkmrIhObOSvG3DbMcqMQdujYV560EtT14J9Pf88f/M/e/z/8aZaC6rXRsIvsx7gLWJrZawr1SPwivoswP5svlilSUWiHBDI0Kwipclg3NtVJnsA+xlCtOw2H/e5w4LTNfO22K9bfuK3ut9U2M+sOB1GBgOQ/E+9WYgtF2ilwW8fVV9ftSKdri4rnJlSh2z1J0Lub1D0pc7CZSB4XhhW+foHx1kIA3INFhWZTmEQp7h/ifpEliw/g4gONQdvxHCZOs2y1uEm64xco1IejXqfv3u4Da7kR7jmrgUNJlP1Vc7CjyLVlugmBoILFWyXnh11Ks06TfxW2/KP4mJ2+FY9h2TdIFm9NecN9OFezCF1IiZEa0dQSu8R4uJ8L8xXzWAedu+sNhu6l1XMks4QzihEQNNqjhg4uzHCZkm5B7vIjdWQb0RY6GiNe6IeYof+6lA5jRbSqDj10Qbjv5SRqO06iJTkGRlQ4/asQB7tCXpP2gVRe3TpcxbMlJdqUQ2AOHsnR4J6u0Hdf21+ZyVkGy2af4td1MMY8r9NxB8d82x9mZTetcjslh8aPC0krQaXY7S7bBfUufcFBpHL2u3hJLVkqXlJ2xooxmOGuzewgopc8VOJUF2dskRwN800mZw3OlxKGyHNevAQdxFP2d1kG1+QEUJDUhD4tddIVtG++7H1fAyr3Rv2e5zS5/UFVXOvlHs3iOUUvc8nklYKHqk/9hntpzZ/dssVxW9tOJoals6RTE/DCIDXFpGPY/7HMBTZONh8maZpNaQ6XevLXXTfqg4E9GjgpOHSvU3cW4tXW6Rj3bIebGpHKSfe2BjOzw9S0Z4eSqUd6s9kc4GEU5namXykxyZICeOlFCi84NguKTHV0iYNYxcCFiWJq673Q9xqDrdWURSAmqsfsdEnBjJMkxkhchdrsBOVSvC9V7USnW3EiDLprIoqJcFYj3aJTvtZBDfBGQd8ZUfVHJq4GL0NFk4NlCyokQge0KX2isAFGB7BORwS6BL9QZEZHR/EkRsGrqwO07zWyYmSor4MqaMqorAHyFDNtaCgUEq3ozvGdNvpdWBmOpjH6gd6BpQ2b6WSFURfEdAyMunv3ieX9lScB8gTVgg3yMWARV3qMIfSbBewtPC2y6AUqGjozgJj6NMxJFyGNH+5JZzOaHC4sBFNSWa0sV8AFqFNSTcYzmLLCWprWFyGqunfhT0DzeAO2voUa372vWsWU2mp3Hw0sMki+pit2EIdmRwk6Q7cB0NX+vh3me044wWFF+h7hLglESTPUjZDJSCHHRBKysSOikhE+5vEvIMNieZoWuUt6p+Nw5wlcnZWSjePySuBlzClT5gfYrN5byYZTsPBGMdPS/XrWMeYgwO625JQ5GWxjLQjbHQy9npuw2l03psBfuQiG5CouRZLDXNODHEzsrwUBmsy0BkWTqxsJnLdUyII4IXFQcsBm9dIUGGfHWW6DyxFpgStonk5Xs6iSQYl6hE5cbMisvHhkKwGqQdF8yNm8sokVrzDJko21dJJgnGs5gDe/jtUWapvRih5IvMipBBFfXgs2GvrDobvOtqv9cfun4UKr6rIdUFI6aHtc/haa4Ldt6t1Q37TfCkBzKTh6GSoJeaoFC/753f39nQ2CBZkazIkciQQQvYgzqojWub5IiSMQ+Wp/b/yoBu9Xv6q9YTdwl6Bq1xqmasFiOoxnKJZhmaJehYVGYbLUmqOz0lkdYXj5jmKf92yFGEVBiz7xYxB3UX6PVj7rcaRzwo5/iiJ4Yr9TSwn4/XmCVjJVQD6OTi1XJ5AhWyEp4lwSdI6W+Msd9TrVYqNwn8DCwBpIX+2sUvPI/jumVp0KGVFor+ZBW39Sj8zHzd3dXfuL+dxWGONSXfzjD/t3vnPrZrxYmhsASbtFOoMFcLc2Q0TL/XDynPC2XcYbMZ8LpeshCgYjP3Aan93AqApk2OsCYepWoFo7j8YbNUWRVP7oJaYdH6O3VMSxpVKxWJaUVI7RkGky4+Sbkh66cQf1Al3NYhqwiKMVcY4DgA0Ad4dXlD1OH2SLfMBghALpqZ/G8+hsg7AKs7QC+ofoJrbyT+z5VbYbUwGG84uTFfqScVeiGbwQ97HsHOSeOEWVWb9qLVhj1O96gTNq072k6NbSN8LJZIXVbYAtbjxwGGkEslmWyJdy5SGM4tA/Gu40XmwZljnUlGuaOvy8LZZI80uLcCNciyXlFrb8BSeY88jF1nEfK96vNBs98FXGdXOqzN4aElkLOI6tN7DsImaGSg2n4VbZJiwtp4YPa3DJeaGMjmo/A6wj0ypP8V55eC141+93hp7Tpd7VntOdkq0TR7llCmiNJ5yZYv/HFYvgO7duZvE8FRtLUqKLdxtbR7ia68qibNNYZcW9QB2wb6M5mm9AnlP7rt39vTYK5TnlllXtmfWg0jAIBs6Use7gyuYMveSqJgzcjJIWhHgo9D7CyJAW5EWoHesstfqCVgk8R4mbizBbWl5kVrg4l50lwJJ2AUpOnMVFHgxlnlOxJqHD8s6YpmLokBY4pvERFQ0vxS7KqzqeBRPuJQDxMZFAckqpJUSMIQ5Ek137ZTbX2yBv4gnY2JayqEdlN0AuCTzL0qjkeiu7iiRYQFF5sXXkVVQdZwmc/E7DsjDJ+YTExclZTjYkz55RZGdVHkYzYou0qGF4kh2HSfwDFlB3gU8rcyvssfAQ4EHnom3a7cM0y2UQgIj1MPqHWDHj3oeHlnlAWNhhTjRJ0TBh9DiHyyXsvKsld9YKtYOZaIn969AnzDsAMA2iRrhW2/KFy4AeF8re0NgbF0BRFM8Bg36/ZqUCDvFUOUtYikZaFbzcLTGJWR+5YEk3b1gjT95o5HUGbkt9VNLBYOonSQr4OgP5kz3HXatkI4L6DWtmgdPVsuQIFF5Au/QfEOJqAeOIEVOibJxzDStO4jij7OdtCQ5hZWt4nJAfCE08sRjwMi5GIzMa6mteJ3A2LXAMLKrljQad/LMf/QPsdjm5lMnpRzxAdsO3Hu7vkuig+tbS60C7Xy2XRl1haYmqOOZvKMQ25sefxIs1cfEFvu85XXxB54I9MV2YtMfdirTUu6MUH1QqbECCZ9kZu/MKOW12Iu02L8y2Br/gfYoR6fZR/E2Hne5L/KgQt/dXTSU0rFLjiGgRsb2oOxLNwVDCVV+ClCugDcC2DaYZgqity+k0tOuhAQ06vY7T/A5M/mVMmYEyZrvmqeS0xUJjnWCdOWutzB75VmmnIzekes32Vaqvl52U8L3lqc0ijMKXN24m78sTyXV0jmeEuSoyFeDRi2GrgMV+BI+S8qoQrwWRA2/o+87AXqDdrdshR6CsjIlSnEW0RhTy8XsrHbotuWMrzR84RKq5IsssXdQqPr2ZDYNa2x7GWHI2f/H7GxluN3axmw4BczpkpdYN95Q5ev6mdgsDS3CsxzINPL/j3IYD7aH9vvzHcnNgVRJbDDEuysxSm08xHYIsPbY1jC5Slm0UrATg6mSiPc6+t77NygVbCdbXjNMta8q/qT6pWsbaSS0lasP0jsoLBx2yn7GkzMzCQn88BkIl/7+o391e0A2cRmpgCp2P1GmkFemuX2q6w6kx+mfKe1mcmWXIRuyRGr/LJtr9d/VuLQaXrsNwNI5MX9Dt43eRqvBlDF/u6y/8S1vteXJhz2vr290b7y5rDjPsFxrND8GCzc+Aai9V69GTb9l5OW3J19loq2fFq57hxDQbuKbmyuyBZ78AGvtsTgjYGBAwyWvqwXsrAfp17KL0OnVR+pra293fvrsNf4oGg51e15nCE2hn5/5qQek7p5JvhQ5GNOBdk7WcwMYRFwxHb26rFjN/nLCnGUT3baG84+7bG1tXo/u377/7Xfn6bXryu9Ub+GrDct8HLMGiOwQkP8c02mdy+zOgGhKnsM1kYjYxBWJkC2YIC4JnuluVRkxpemtC+5E3GvXdSph2FuK8MDOyrW6PPX/79jPJWqB9mBcqJdJsOdpFynI3PD9+WLCMzSwaNfyGO0w8dqXE83k0jTFnqHxTpSxy/PAOad3yxuKpF+EMtuwLnjFvunR8NwO9I9EOw0EhCFvRvmcxUlASAhLQ90g6iiVHwdsqoCRJprbnug7xGvBNbzgcuWslg0E5QGICrHnFeEEFTSsMhKzb+eowvq3Dsw5ja7yzQwt6ExWPfbi59K34Avft6m8NDS1Wh+QHk15HVSLEVQ8iIaAUXM4l3xh2TbVrHhdnThIdc446KqpY7qZazyygnm2sCRX7/c6g6+4LrN1r8IIVFqecSKmKXiT5IpyIx5mXOIY9kdLf7nz2o3/oef53VQv+FgEoXVVctIkRr2fskBwj3T3QNBb0OvoTjmp1FOw4y5b8z97/Mxh6mFxsR3bw2SkFsAt5biC0AmBqRIqMDWwrPjLfcRiAIJodic8dkwtgdQuQ60Lertfz3VHMYFTuVkJeBrvN0Gl98RbJttxLEXOijTA3IV8KfzuW7kP0gjzFxbmN9avbDfbVI3Hg5QpV1acbmr1MuqeOUZPlG21RIpZOnONZcGJjW5x75mwADfwsfo672d3xNlwkj8kqYainEhJ8un139ymXSZKLdG1Wa8fruUsJex1DTkfGVrrATHVdQkOFurZ7VLfSrDpXaMnPQ8AWmA74ozbz7jhOEKD6Yawp5I3O8odFFf9XfkEjdjdsrUf79/MN6V9cd4Nx+kCU0CQRTtOxCWxpuNRi6NaFiqO+5w+d2nbPuL20QaXNEkqj3iTH8sIcoDDEkhDJKgEzb3mCvbbyO0o6iOm4QbZKsLKwjbp7eogtVthBPouPT9A3PgvP7ijeqynAh9vySTRbSNkQ30HFiQ7vJ+aUZdERgHFCFrzx0sCtb61CytiiNDnYLWLQhokXJPhn0CTdqzBzW/cqp7ZhFo0btnHr5Ioq95IsuEvjmF6AJvE6XkQzSoHFJOyIbqUvJd8icdpxUT5l/2gHYxCB68FafjfouFNke35Z3kcy4pY6AMLe1c08X1Mt+s4ORPWf/6ha9DG/ay1gvm6vaP28bPHbpCvpch3uFpfLjoIs5givYO+Eu+y3RC2eU9Pv2m6SihCBH+WljT/QwnAO5dbjCWzyhWQx9umSOrmy0ppLRZXNDNRgkdpgYni9rQD1hitTLPEvwYf5Vk+LIOI6sE1n1O+42ab7/5Bt9m7KNo38Yd/HWddNd17ALrXjZgy75DFV/sTULPdlNN2cRcnx8qTMOJwnwdJNZwrEdhSuKMMucZBAhFxjb+6t7ae76rO//Uh5a6Nsdju9jjPtqKd9heNEG8Jqe/wYz6awjtxAf+9WwxExtGuIjWU1uygOE2mMrGp9hPqHSmc4Y61RfnDuTA7DsJnVqMqKrFF3Ucx6XKTZMge8YQSGdE1pa0AvuV0km6wLfXx/1LDKS5XWuu7Fdu0Vzac8FR7hh0j3CNxSzx7u7Kms01bf9jtB/7vP1D31bP+AL6EX7J7c4bXhUvErfvWfqdY71KSWnwVJcns8Ht/GB6lNVNB/cwfvoy+94cDfqEsBvIwN5+FW1DrHY+xsBqM1WBjYXYl0H2Nm4JN1Q4PQTtZGfhJFS7Q51sVf2x303XnLvX4hr50p8Sxp3ys0M3jz6ijkuAN8JYWukmJPnsu/wn7qJU3vqt0qGjsf0Lsm0WyGhjf1rYBBsYeBURbZBJlF4XO0K2E/uGfBi8JRT8Q0TM3lRuxqbvWpEMN+qmcgqchfTPuYL4KkQb87CNxGgV0HbZWmkzkE2CriakA2MXkBmfMozFdZkVhO3amWYMwlLvW63Eu4OMGKyyKSUn/paxG9sujGoDDAQ2bRre9aA5nZ8Z3Rz96wWGuh2ilOqmhzde1brSW2zOlIH5jX8KCRJTnNsY6Y/qUMW/QFL2+YTkYN38w75HQrrigGML7ubei2c3iDKWbBO/cfHOhGbzsELTblewBX10Wt8LqDnrt/W29kE+Cbm39ZI8E3ESOE/7/kZnhfFv6/yaint2DWaK7Rju9vGRxv3KM7O3ynp2lA+OY71kYc+Z67n2W/cyWkyww5APyWRr5pgliUybSW6TGovzn1T/RutqG8U6e5rIcSnOLmlMRiej0dIYvmP3bfw43lLRaIHQPVOoRcekEwcpbK9T2bKAcXi6KDAi1CDUrIAE2880VIIWt4CxDBsziNVxnld8tpSmBSV4XUujhch36vAeO+w+HqTuSo584XW3Ypy4R7p+HN181nL1Jbbtz7RN5bymLhSNilmfSck1YBaF22E5Brw5HTSu13bUVLzs47TjF4eyQuLXuSsRx/hsihJIFlmD8niz5H8Ybxphe6QyaqajqxJMSWCzmloN6USARTPL8AkNcfvHMxCEwrA+/a+BL6/mDotHD62pdA7hfDhzm31lrlEXtjqnmyVkKgPtaTQlaAJoxxWc6Xm21BBBVVv+ScY83O46kuJVmBVQXIaDuhNC4izIRkt9Amp4Uad/O60CcYeA2CsWfTh0Ufe9tR87cXEMfats1tSZpsum/9MopbCbzTMC8KH2ZcpskUkBQOIVfJ28vOPe7DyW1wdWOZ8oGyRZBhXfSHwcAbuBeV3VGN8rqKXjXk3EYhUdQdcXNwV+Pho3BOjXg4+4Wrl9lH+hc/iLKUGi29wAR9yihAP8NJmmEvpZutOlB7Hu0+3b+LU26rZzSDv8imbfiTP6smc9AOu8ij1TTdtOnF6RzPwunUPNtmsJ+tizoSdHruY2f6pmRwMqHOYoZOZc1XLL2SuaLzNyI5qlNRO8pInPL8hCtFAyTaks8CJAsK/n2cSvgf7+UPbsKV3g9o0AcLiT76FmndRTKo7ntnThSQV5NltfGFGU6cKVuQoA0KHWgx8GLgkDSrpssWebSGPqNh4M6j7A9d9HHbTzbW1W3G4+0SzTygzVtaa68TBi00tmQwbQYDsfAM9xP/5kUN4+kI8yuYT6LK2+ZSLM2mYiz1Fyq23roNI3z6q7c21oE2oxGsQTdtRtUsdlNbHkpnAmoOK2cHFxU2uElHiem8hiEBPACF4gNFB3l9upUezHa0wY2mz5x+3JHuPt7DLMX7+HeX/8KV5jO1pVkFd1izDzm8v4dNvfJUez7o1EPdcc4qOwL5aTfxLpVBhaX5A9BrsfB6vYE79DTQ7gp3hxLpAJdEp0U7E92XJbW6uVDrkyKvX9IISo/pHi6UAbi//8DHQVgJTOR56yAmOu5D76w5JleDeYhPbdzQKDDznLjnaU/DzJSg0zPhYmFqkgjLOw/Xg8Ce5zlX78ByfUiXiKKOQT0it86pwXY1SUTOmvqG85g1jDLo9DFOC2VBIO4jLCmig5CKBtHSmbFoTFE8Kzku5sy8o9JZ6KVT3Kx79EmH+hIXoJvuFHqIhoSG3UTVeluI40eisBQALfWcv0JTDQv2tZDsfT/w3Keh+xe3aokpATucvggT3c9zV3cDqTBRw/EMnBi0LB29p7FFfU0ifZI5RxVzq0FLqLCP7bI4eD4T1ak4cB3tQMorOcJ+zYeSvDA9S0DNnshZEDQeP2XSV49onaPMliaPRc5BI6vUu6CIWMqZ4agrafXtvJIwG7oNL1iEiWmNIuOQfaRPl1twu4mzNJmWU7WICwkb+TpwVLfjdYfOs5UHXUdPcu0r0o0rrJ4abokkKShX5bR68xvNW0wEs3xJl6gkLjQ3uSkPwtV2Ra8qpEP9xeWCt2a5cNF7y2PYwk4zmkOQll/lBg7NSeoDg88nrndTjw8XKman4VleXT9VD5JDmja19NDdmpDYx6WjTW/nTT2K7lkdlMrPOXGE6qhebHIgax1JX/VKGvb8nruFwyAoH7GzD3rKBPOa9uMNzsmkUxiocv2NCA1lbIXXeoNjxrkNhmmvhuLS6pisG3c7DjmWl8WStgeiCxsoUhkQkNm8D1FYvFzfHR6ukiklRuDNMhbeqodlJz53LlKHuNiPwwXmED1nW0nROQM5vpIwjzt5cTKn2NC5PSKeZI7P2J4mJQjgfsR8OBeqeqT4ZWx7WDNpKH7jF9ymWgw6UCLKjs8M0Kr1N94dT0XfUi/yO+pvOnf6A/yCiEZKYHI4nY50FMpGhdrKnFxpYMKi7Cd1mFcl5nHgNivhn3Xgz15n6HecHpVB73PrDuxAKjHyldi3aF/SzKmoqoveiWfGCG9ZXFNUYFTQLEcxl1kZORT2KDoZhpOjJ9STLePExYsZm6k5j2ZL0yvtwnWDfi5ZOsIU6UvShcqvaarm4Vcv05kEbWXu4nVECWhjARi21/n0X7e/viHHY2AmJR0hj8ZMVMMOacEEYKihk+NF9uMnn/34x7gLYFOJNFsHfg06g57n5tf+FdohWX7dkM9tz7WvNs7qnaZoG84iOnhEnL7GKY/sUm4ZRI1O0cm+4L7KEVsuuo/DWbnFMLz4RRjPuA83r6VydA2Y9h51EYiXtXI8bvngKMnn525gQrekgVCMiJta6UlBETp44sRhDXvVLk12/6XGLk1UxgLymxQzcsjVQsT2fNfCNu/6Q3fr/sHgYhl6iL0zipYRpCLVdWhsyobzrrVlcHe4M5ZWqd0ZalQzVqAM4xB7m8bAYu1E5bw4rcjWg9ylDloRQ8kVksa/MsO+U66+cqbHmzTPq+YFNL+1rDwXLXhLbeb4heVbRRkyR8+TM682PHflkONF74ojt9zgX5Oj/jADgquAFBha2shlOSsrjmzUJqEv3f2sRnrzKNt8EXPI2hC16GHYKtPMsn8sLR95AKtQGynK2SmGOA1tPNZCb+n2/JEzKW4wLK25oyjUqb1XyFTh/b3UXrvUEq/MrvPLF+RByTPCzcdpVeTi6+LAO7BqNK2tArmlnPErv9o939DRLvdSW3bkzuKlVQYo9p2GigEc50WYxdHyTM6bNMdluYYz1vcxKntJuTAIjwgipxuafnh2eelwS2r3KBFvwe16KMVdr8H9MbLPZAphmaijVSLhbg5ocsaxJWWxS6ezg2IR36POero7I+dJlGuuKpGXO+qAjsvADsLCNPUmX7Bwt6SXFuJZ+mjdLM48XpKEoCrVIzQCSSjMmKWbupNl0SJCdzE6aCI+wicss0k191pcdSiO1sIdFoz8rtOIH3aaWz1YjWqBBbDWR5fJa63KanRWlxy6tGw7XZG7o/V0e0Pqzi13COU5l2qWU0bync95mgadanHHricyxGqilOkIzR4ZDhOeqafU2QUb7d0tAXb1YzqqAukNu47dasjePJBKsfO4fThHuY0cbOcn2k1WocR6+F+DvlsADT2H/5UmbuSQCASrGSOX2RmB1HTe8kGqw0FVp5vlgDREP4wsH6qpssBzkts4kiF3tembK6jKMR7xYvHz1JiS4bCiUPbDVhKpaU/Jz+ZnyeQEXWBitckeqzvRcac5PJJWOuEiZmDpJsuLKvPB0OGdju0eG73cYS8vh4WpOk4jMdKVKcsSqtYjL6A77Dh7KgwviR6Zs9lzVDskgUx3G9STLHr5MRfOy+1Zm3jxkT4GJpzah0boE+7oxfoAIAov5sKQMrRRiCpcXDj4dc29bs1topGHq4vYwJ6Q7l+YY3GRPvxZd4TS2MlXuAHnOilhD2bU1l/ewem0CSi8fle+c3RE97KUHotr4X3xe5677m7Y/dyWrn0gYmK1tX8RkVPwajILT2rnHmMSiOL296xi09CwzK22o7Lz8nB3OGpo1c5R2NcoayWtvNKjX7qwL2VLLse6xXOkG8UdRgVbWqtfb0/27GXQUuinwsIFINjKArMU8IhU1KDBhtnbIN90aHxT9tDu3XXsQL5E2I1qr9POliGnO7kDX+UDWgsO3hc492w412Kf7XU8z63YBVZBiY0g5pw2OeZMRgWd7TLFcsujs9J5uJfRqghLu01HHBjPJ+TtSod5UMeLpb+a9Qbqy3hH5Bo+SfMOuSTf0KrQkYhRYFiAJNePyeGgeUS1D/bEM93qlZJguc2Xg3OEc7XaBWPb4TgNGchGs2jLhxDKiTmUGISBFDvzuzHJg99dOkiD6ZRXTw4CsPQUV4sFZak7ZnFXOumQe2wKEOSVdnSVqSnym6/Fbj70e+66tWHvgq50dfsETXT0AYWwiZ3lsaVDxiD7HOZKiMEUzAd6CPia0/aaPo/wwtMwy6Om9gTyHMxsRs/JacJLfNY+6qEGT4sE0iRMQK3auEcU4RdpQzzXLUztKZja0MVJmK8FxYae7wduGdQ3FIsqUijOadeaLB0HZ0m6V5yXJBGfhslV01a+uulqZ6XmGV1OI9IRlQtfWD0SXi7bhVvKXm5t8mbYx4FMbGtWFlJtZ9UHStPObr+GQnEr2NpE+OkYlnGoXPN1TcDXZnltuGojfbGQXgDXU9cTRQuQWXFYGQCpxbY8r2NjiRHLLPhLY9EJxNLNxy2htdTPGUV5M47ywnN99+m2ASNNCgVk8rxNzoy8JoRJMj/dbnPeqfxawk1uI+arXvheL/B0svwsmmx6suxLpawgcA+l1W5oTmIv1a5OI8Zpmmw5VQhptSr571gkJvtw+Qd9WsICT8rkocseam4sbz0vTkl9TCg3S+Eb3ObT2D0bcronqWkuk6fkY5TpUaiz6tuoz+lSgr5jnTB5lq6QmG95fL67x+e6ex05592TA969jjZ7ht5It/C3KVW2j+3pmFPTIo6b1CXom+GMfOnUw+d1PP9Af7FODMefdNVB08Ep+ve8rWVILiyv+z1iBMc6DFlnBWGxcbjiE93PyIyRQhL0behR5vbx5dzD3yLhtbDuXxHro36n03dgXVuaY8ek7AamNt9ez+uNTD4DvV7NyD1fdSWhVW/6qlDFogPJFItJl9jWi04E40igtQpAEcuvhcfuFfE4CHqDoUPOBFYoQwc6OQBRw+qXLmOsK/rxx1FMXkF+FIwB/URz3Ye2a8DsFlM+zADpmVQTHdLekadu6ekQLA54r0Wp4IqU8jFZMKhTypWJleusEUk4MaH9uoD9hqMtOQmKciOxkhCqip3qll6Irzaf3kKfqyLDtNKiZXQ7r8AnoF+P/XtXRGp32Bt0/TpSrXShOspybcdW5Hh+rcwa8fYhvQ5zk7vofC1FRA0T2mvx2nKif2V52xt6Dnk7cCKKXJwueScUn6Wnm+SFU4ermA8MlQN006O6EBmDfX0cYyRRe/ywsCSxctzYnqdyE22E0pckWmLPSVQjl+kknV0qy3NMdKYtL8wiU6M2yTBEqYvSNTAlJ4I1Iz0ROhmhDPe1SDQokWhUodBIK4y4IfbrBNIJD/tO4GWaK13eTR5YtBrdorxQGwhHehloUVgyHSNjIrIYj9H9M0tXLAfy+Ae4MJ5gWwLOr7NyHco/mKPmqe/ZWTMNmWjY4QwU8yiLC4cqjGJpPHVoi+g8i/r5tQg1vBKhev3AFGvZhLKTBy4AzRRFlVU4rlncch8GVAxHB/HBFVU5H8gyQNq3yCppSjg9iY+WbGOBSjmDPVTS+6QbOAGjRTfV+5QBuBZiR2Uh5VeFlK/XgDfseQ5p7nUa90j0bPGxK2F9wyzDTrJqWT5xwuX9QAyhpwtQhC1TEUd09AbJpQuyamxtMr8EzdezaDpXxGN/1B04jU/PaNcV1Ii2IXlgGOY0PxUMzBGNOo8+MS1GFis+YYyu6JYtC9N+9kniyiAhUp2CiRKpJ/ty1zTOn+vir8tkvk49xAMN8hq4VgMUgg6XYZxQcwKeObdI0aVohjGuR6GK0dmtUqirt2NQ2gcjB4UqjawBAgZzT/3XTXXU2murvQ3xAWLS/BHYeQ0sXOK+dsF6lDQImrIcEaIbQctPeIgLehlfUoIaSXG4XX+c8Zrgy5U40dXtrDwyNj9XtRxdD9n+FZHd83rD4dCBbLslUinPurT5Sx5BnFunkm45YpW5nZiJ2pIke1UkqNm/agfmIVEpCEdbGMUKse8Ah7Pxs0Nhwsuw62PaBG3JlxEhCefl058tmE3WowUs3tUA8PWIVjFsgyrRAlMTDWvERTRt2X4rjij4XCPU8iRLV8cnRILK7KwcIy0AdOBgbqZZz0HiPqF54yZt0qxMXgypklgmgnqn/vJYtFn9fYxeA0m44WtN1Cs8/pn7VdejRcV07VVp0dO08Eb9kcN09Uw3pDpUYXK8wkoUV2+VMZBqfpjC5AsBd0SVbqTAUgy6pveMqTRGlHSdN423mlfhEKfRIVj0x1Huth/wImXRmkrmphxtcU4aQM1btFFROtvJDsA0rXdzgGJV1FStjGuurIrN3K9Ss6+1rOGwP3CYgl7/cmrinkM9NugIjbiaN12xTm7omCNjLpaNDmyHWUyeHuuVEjC5Hr76V8TXwB8GfUsS+RVXPuazcWGMsrV6rf9gOyTMJ5hjO2PuVoc6NqaPuM5+TFrJprdBr2jf8vFP8nWvAVUPXkSURiXkSsg1FtJLKPkgLJJ1OAkPhrZFIijOuID4lQzbTVztPmNSi3RfEKkl+qjT7XaCOh59axeeYO4xgIxepzONVoLRwqxLpDxpJd/zEW3wgf+ZpfAUfwR8uhEoMz/OsB0BBb9gG6UDE6cSqkApwGPTOl4lVDCWY2MwxMCMunFb7H5dh/kluANtset36rirFuyTcEIVG1PrXHjElJALjJ+xHFxGqfy82xvnD3BUTpW4kozC/RKK0yLprMEsKpI1x7BqiTFJ/aYLhC885+/tBoqQ5QCqaEZleaaxoAairY9QbqvFbJXXgZycpCnX4TthvIkv/jL27nf6Ot3IJpE5HUJOaXdth6Yj6imFN6xz2wtDhZKzUYbAbTmWe6KcpUlyv43yL9ac89KulxU+4bFxzZzEC3a+kZ0kyazm0ImL9BHt+yXVOL42ioMSinsVFPeM1dTv2natX3Ghl1wv6v7b+2g07TUd30nppUfciQRxW5wCoUP0hyuThmrdVxziDbdhv6o90g3RzCLX154cmpdJQWcDFg14pGeYrZbJbOl5BpSbONIvQazf8fsDh2jul61Ry/m/eRiSe24lFhz6Ba2dhbYePGJQth+8D71SLuYPXnr2yMSI/suAy4vku2nPxrycxZsS9eEuYBfEpQ9sJo1DSsegqD1a/fjqR2+/S8fPILQk+ETI8Vb9kiTI2U1885fgvjvwhiMHUw8K9QLNboNG8R9ir0mUlSdpHiXWkdRmUTbi28KtmmaxSQtBhxfHxlhiuOhCfq2SDEkkqtSMfXnXbR31z9VOZ3Onq9uLsvedtyvJW9vrbO51b+JrF5T3KyjvF2fFDAcOjc60MaTT5qIyj5U2RQ4hbr/mcR8Thz7CEcj/pl5TeGALHhCB1YbRFFtiIt64J0un+Nik5OmRXhur+IheSZ20SwPyL52beL0vQVmAdQQOBWT0uVHWaUJZDUcVHMpXr/jYaUAZHllMb+I1Q7Cg+ybORROS85jMmmqV0blxEy/3JYgc9by+13dYEx2rYwzH2ar4FPWOGi8j1CihHM6/lJtFs1k649ma7QQXvDiAyEzgamFjIbBtYiNKim4o+YyasbWllAhGlYMztXpHhtAKs77Q0Zo3anh0GI5NGJYEU6wwDxWf5si+jnwpZdcVfr+R+/wSAvmjYKgbrpUIpO29PZ/2bV6Hehf32oqv44WyayCcFz6lO0qfSBtnWGWJ3ZeNPuFYE7t49NokxnjEg5fm45gDzYaFrbDq6yFI7Iv2QuvFpkPjXM4SMro18w6muxGl2GkYYyd1huG6KVllQ3FQocBAU6Df6/YsWRNUDW4qPllRMisHqSqVJHUXTBZdwWvXtto+o/f8GIw8inVKRIire065jOfI1N7S2qAYHMDQlk2ubVe8igjkQ2Pb1IK6rf5qNV/wr2CTNUXraCMPxHWefS6Av5DInRAsKJs+QdX0CQbD4ahOsHIKHem5XFZttdcuQ+moAdKKNGbhkjjDlE3uyPwozJ9zJSx2A25Qsy9+Yb6F+kvMXUt0TIS+WAET0GBuELbzSzjsVXBoVPDBYBh4dRzaMYpK0G6vK4Lo6yh7Gqycg8pZd3A7Wc7wBO0ywkrSUWsPXwfjxlSHLNdY0u3hPMxnevjJni46tp7ThtBFHN0DVM+pqyDVVmyVp3ITI/0SLAf+sNd1iJbgAiyzuPdvA2yN6h4+59/OrViaaiXRMR6KREj3JRXOK9+jf4J32AYjXbgSHrcIMFMNYAXyppSV41l99srw3cRMvwTJfb8L6mIdySZaYBOb0aqLEeqY3S/WpGrBM/M4Ie7dYGkam8NzCzGxo5drU6ry1PTx9B30oE6LxVtvYnZfxo3dzsAP6ojqFy6jOMFVUjAH6UucyOA+UbTI3cvL6ca5zr0skor1lR220PILea2PpxmcMis5wJqHU7LdTor338RoDspKWlA1R3qDwHOs40HZYSFwEjibmqapWMnUhpKtkkeiKbvsZeEx6odecAWVQsEmC1czOmncVhLwKqkJtGfRTbSaL8bvFoBBp1hNp6CCPaJO9fqN+U2s4UtwORx0S5lnQcUafkh6hUOlQpfJ5mmcR7rXCbfhxtSxOh7fwTgcNh2veIbEnTGNX8RTSmODJ/W9nBTCXdtD9thw5xudg3AqN5K+igGhQ9KPS79J/f6FuB9uifZUneUSMwdx1LwE400MbaHGsEKNoRaeg+4o8OvUGJUbH6H6yyBb0E5Tbt5ikgOpuQKWNWoJ5/D4P95pw0beVu/iH3v/evzkAIXsY7rjMd1CfzWnj3fg+v7b94FX337YVju730J2f3DQVtsPH4zhxkfj/b9sq93H+w/2Di5y0RkalIA3MCsbRKtnEf52r2q6FqKRM01uYslfRimvOA+jZKZoS/5NHfXTbd+WQrIi+4Va8NO7l6epFlfYngnVIkd8hoKW+CJkpq5/IUJHW8r/Xsv/XrKhQ1uvKV/0Aa9/IxM6KKdIBpUUyf7A6wwd+5oxod9heKrzbVd6jVex5bKQZYomWPo91KfgyqWo0Z71BfX7hCduZNJegpGu3xt2Hdp9Nd+r4nMtmrRRsNElomAJemq/gztH54Jd7DEeHv0EoxXv0t9ts4QuRJTXKcqzRFWH19CC7Hi0JuEOkhyed1Pl0isbSiaXPahXUox6I4e5afK5BJnkeTFVdRpNXqMS/zo6Gm+rVjEPZCu6ilNW9803kEPFl3fp2+fC4o1Spy7FT7/TGwwc+rdJnSrZ0ahQFkmTKClcQQNQ2M205ZtGiXx91/Hr7YvR4m/x1gpLfcwtQ9V9BMeTqrbl1c4nvSi3Kajkyga1nOPOwHTIKSFLWytvUHbxmDinw2eM3scvHSCALDiNyQa+8jySm/A0/tPhb/B4k/ua3gPYxFfQa+GfVi4o27hRctCl6Bh1R/2By/fWr/GOpStcnYUqXHIhR12FhbpbNCTGB7VpAgxl89KNkoOCSm5pUM0t7Xf97tDFPoPPxz4WMhu4SPimykwXc9G7BRt1bDbqXpONBldECyYM+i4RPayzEWXHX52DhCsaWMglhS7moOBCISReGBRE1wuveWW136v6UE3C66Az9J2cNPqcnET4bGSijsU9nhZF3oVMhEgEY6CFb9rQr8eL8N0jzuoUnBVck7NGV0RTN/D8Uc/ha+7YLjw8I7ZU3fB5mOvz8NYl4ql3PY9xWc32qv4jk5g7wqJSB8/43lV4ZlnHVNMOVueXy2UP4kdvYR2LQ3rX4xDfuyJSvOHAcyLFt3svlCfextAEOyXGlhO7OLJwHi4nJ1TnyHfddxojHTmS8AFXN3fQ8+PpjgqojYa5Gl/CMVu2EOroPY0h0yeId+6VJRXnKYKKSa2pp9fDr39F/HY7HX/gWoFa/cZO+RewHAuogufQrZgYLw5hoSWLbeOSzdAhzi5Ebn9L+3LUWCCjqgtTyUw0qoj9tu1fADXvnnJtrdfDeUWlr7roTA5yzx95XYdXyDfZhdRzN8qWZbE3RZ9Zk8SjJdCCZUo9aZgs1nk7hzrfktoTPaGsOGraoRstndItnAREShg1BNQtkrWbCJsZw4+VXH5L3yk9lqDYuJiIg+uhumIQDKqoHhiDYOR0yvu9IiFLUE3kNy3DYBLslyvUCVoDHos/+OCB8dzxTHLDCqsRnfZC6Rl8C3F3dSRmfa9TGd95b1N20bahOoIfMOwtEt0evtv8wfdtCDsAOfGr9YfA0AJ+cE0B37sqhby+77kEUN8SQNKtGslkTu0wG56kSVuZGNhuu4EYNTSg4KlM3yM/kBDD/uO4t9MopTCeTR1mOtqEsReaOk5JZnm5imZ5xDfcFOf9K+J86A2GnsOB5Q8aFHr2eUrKLCGd8B0u6yhmHsSjqLHRq22/wfq5xw+7f+3w3soJU9yjcRLOJDOA0zzZ20VvoO/o/rpQvAy3rILdOVOEjgxfpDn1p+WJUpNk+CWGFX891A8u1nhvPQw2vcC0/gPW6bukUvlAhEL4y7nTplMoYe7JY0e+WMmF0Xqyt1HKtJhI/bPkWrjM/0vwqR2HVkvYktvketgbXuzQIOz5pue/N+p6LpVwVMh0dCEUCXNahodWai3wT515ceNruez4De1wZd8rFqrzkU2IyIsw5nd07hCeefb8eugZXWyoE3q6Gj2Dod8LHBHAbqdATxYtZngWyQLrUyuIgbc2rWpLn+BzMPUGYmkRklb4NvAGYlOC0vi1/A1DJIDM/PNgj85OgU3geuKx27lYPBIaB2aN9lDAMxon4WaahbPNeTV5bcw+fWorpVNj8ZglPn9vikfaTLlTyRkqRFmEgeRS575Ec6Z+XI6NqPuzQ67Gp6I7N87O//3VB+d/2lLnvzz/8/lvX/381Qfq1U/Pf33+y1cfvfpbdf7xqw9e/ajyHnX+m/OPz/+ozj+Rn3XTbz7IZsrHfOtni8nCuJ+8+vDVz9X5n+EXGPyTVx/BQDDK+S8VvO6nrz48/9OrH6vzf6Grvzz/H+rV++f/hA9YwL0P//xMYIT7fqXO/xl+/Pj8t+e/wPv+CMP8/NVPFbzhg1c/g+u/gwc/evXz899dpSkgUoy0BbUpRyoFbeUP1E40waaAslfiQzbFvQaKG3PzSO0MOLKPrb/xEx1CfSIH7ZGODkbIQdeUijKmN+lwMyorrRwuJm2FKWP2ILgS5atti87/eP7rLcKnAqr8FGjxr4DNR2mWwfiPwiRF/H8AiP5YQ//qIwYesI+Pnf+bAiIACRDzSC+gEvzyAdL3w/PfwnRwhI+AlT6k2/+V6AhDAn3wEeAPeOXHr34CNPqFghs+ASL+k3k6+PII5jcQTNuv+0/HKn+uHcq1Qzhi0Oy3W16PXGE3WnX4IkHdb4D3ecHVsIRf8DZcA8DSSJWPCghA7Sbq/er8EwWr5SMFa+D9899twAr8N8DsnyxYrZVrv2P/8fjLw3W3Add2wp3eSBr4/c2HByWeR6n46Z/u83Ii9SQv+pdv5st0UZQLqf0bLA58MZMHWRgZmHmT3w44/4Qkzvuv/uf577S8cwLR2lefffh3qrMBIwBVPn71oSIJ++NX7zPJcR394fyTL48MQQMZtE27vfuwLFdy4BsCOj+Zwcc2shHAj1cetNUD+sCcdQME41sJiSijEYnM7IAKENxbZQhImNhQ8IUqJF8O+noN6NMG5/23H0vb2qfbRRPd4oh5qz37eG9L7QQHwRbeSrDvtdU+f+zcAJcIAjLU+e9RbPw7bnm4TYIMAEb90/kvWBjb3FyBArGp4eB9AcnCwhk36l/jHvvlobjfgOKBJSjQLWFLButwCD5RJl2ZvDLLDZaoBzcS0/ha3tsAq79QWlPBL4hVvRsyCKTJyPaIYv33IGU/ZHw+uGNf0soVP0W/o070c0D0H0XTKe+Y450d1drxDr5MRh80UMFUxs1mRTPxnC1jeAkfI6EdqPUWTyETiXPxt61metdXWBl75RFtTaZAHWo4oHue/wFEzJ/uqFc/YSX3zyR54cZfIynx/4ru/5mlR6Kq+ZFZBhY1QGfFG3EE2lOJE5CwGjA5+E5OZf9yiDVsINbogiWDpcl8loV1jo+uBpW2qTvezZcLCJpXP0ZFHhXC3wD6fsXYQjX+J4hTEE87HZbhO1oz0Zpkiee/PPyNmkw1bfbuH4xZmpuj663zEbnbBjUN47J5YnV97LN+svbczbn+p2Qz/RvK949E0Fevv18wYmWFkIT5GNCNTP2xoq3gD6iW/BYUG+F0NMiIWLgP/xmo0OpZPwHNDjqf/egfDoINWDCgcn6I2wZuNTQ470EIAug3aNOI0kSmwx1boQVAfgNc8gEoQa9+hoorAwEjFSDAS/8IA31AmkFhLmD6HqxOzWDdOySFySL8NYP+z6AQoxn5C5kirlaGDkc7/2cRwDDF/43/4vzQrIT//gTFNTEpfvgpDPqH81/BHZ/+C260n/6HkczwDaW1IknyUzZXEa8/16bxT2ir4HmASo627Scl0W+zDZKDzWl9OJbowvkXvAC+KyP89Q/RiYFnCcNncTZavX8OdEOCr6lNK8U48BTng1caU2K/fMyJJ6+be5gze5zu6NJxulcZJ+hcOs6gYRx7lODiUbwrjfJ95QWqfs9D3TwJjxTYebC/+8bj8cHuk8fqyetq78Ebu/sHD/b21X8xT0oNLnU40kfKTcJFzEdxLrnBQp5iNRvGgu3wGafO5qoV3Tm+Azp7W+1R1iBOoH8VdMIUuur7l8xBA60O9saP91+HDw/Hj994e/zGA5yFdfiiHDjo7NIGWhkl9rft46xMNzBpZcNnHeME/M3gavD7voME208eP36wfbD7+A0BnhC+m9SgEg9tclbu5SdHtFPtB55Ts0xZ9aHiBavCU5pGYHcwfaJQyND3rgK934Xli2fP0YHgLAcOTDe671NtMWWdwL8G93T4HpZW4gG8LXIMltvJbCg8uldKNEqtL3O7/K/t7DBzC6REPJ2HCxQYP/y/QvwsKIcXAQA=</script>
+<script id="appsrc" type="text/plain">
 const QS = DATA.qs, SETS = DATA.sets, LECTS = DATA.lects, IMG = DATA.img || {};
 const KEY = "ron_ca_bank_all_v1";
 const byId = {}; QS.forEach(q => byId[q.i] = q);
@@ -297,7 +222,7 @@ const GROUPS = [
   {key:"mine", name:"My question bank", all:"All from my bank", note:"the 88-question interactive bank"},
   {key:"lec", name:"Written from your slides", all:"All of these", note:"lecture by lecture, with the slide pinned"}
 ];
-GROUPS.push({key:"exam", name:"Exams and quizzes", all:"All exam questions", note:"the oral exam models"});
+if(!GROUPS.some(g => g.key === "exam")) GROUPS.push({key:"exam", name:"Exams and quizzes", all:"All exam questions", note:"the oral exam models"});
 
 /* ------------------------------------------------------------------ home */
 let RM = null;
@@ -339,88 +264,6 @@ function rowFor(key, title, sub, ids, progKey){
     ${statText(st)}${statBar(st)}</span>
     <span class="count${(p&&!p.done)?' done':''}">${pill}</span></button>`;
 }
-function renderHome(){
-  RM = resultMap();
-  const total = QS.length;
-  const all = statsFor(allQids());
-  let h = `
-  <div class="brand">
-    <div class="logo">RON</div>
-    <div>
-      <h1>Computer Architecture</h1>
-      <div class="sub">${total} questions · your 88-question bank plus the questions written from your slides, lecture by lecture</div>
-    </div>
-  </div>
-  <div class="panel">
-    <span class="dt" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
-      <span>Everything</span><span class="dn">${all.done} of ${all.total}</span></span>
-    <span class="dd"><span class="okc">${all.right} correct</span> · <span class="noc">${all.wrong} wrong</span> · ${all.done} of ${all.total} answered</span>
-    ${statBar(all)}
-  </div>`;
-
-  const last = store.lastKey && store.progress[store.lastKey];
-  if(last && last.i < last.qids.length && !last.done){
-    h += `<div class="cards" style="margin:14px 0 4px">
-      <button class="row primary" onclick="resume('${last.key}')">
-        <span><span class="t">Continue where I stopped</span>
-        <span class="s">${esc(last.title)}</span></span>
-        <span class="count">${last.i} / ${last.qids.length}</span>
-      </button></div>`;
-  }
-
-  const wrongAll = allWrongIds();
-  if(wrongAll.length){
-    h += `<div class="cards" style="margin:14px 0 4px">
-      <button class="row primary" onclick="startMistakes('all')">
-        <span><span class="t">My mistakes</span>
-        <span class="s">only the questions you got wrong, with the right answer and why</span></span>
-        <span class="count">${wrongAll.length}</span>
-      </button></div>`;
-  }
-
-  h += `<h2 class="sec">Where to start</h2><div class="doors">
-    <button class="door" onclick="renderBank('lec')">
-      <span class="dt">By lecture <span class="dn">${statsFor(QS.filter(q => q.l).map(q => q.i)).done}/${statsFor(QS.filter(q => q.l).map(q => q.i)).total}</span></span>
-      <span class="dd">lectures 1, 2 and 4, with the slide each question comes from</span></button>`;
-  GROUPS.forEach(g => {
-    const gids = qidsForGroup(g.key);
-    if(!gids.length) return;
-    const st = statsFor(gids);
-    h += `<button class="door" onclick="renderBank('${g.key}')">
-      <span class="dt">${g.name} <span class="dn">${st.done}/${st.total}</span></span>
-      <span class="dd">${esc(g.note)}</span>
-      ${statText(st)}${statBar(st)}</button>`;
-  });
-  h += `</div>`;
-
-  // every section she has answered, so nothing she did is out of sight
-  const saved = Object.keys(store.progress).filter(k => {
-    const p = store.progress[k]; return p && p.res && Object.keys(p.res).length > 0 && k !== "mix:all";
-  }).map(k => ({k, p: store.progress[k], n: countAnswered(k, (store.progress[k].qids || []).filter(id => byId[id]))}))
-    .sort((a,b) => b.n - a.n).slice(0,6);
-  if(saved.length){
-    h += `<div class="cards" style="margin-top:18px"><div class="tip" style="border:0;padding:0 0 6px"><b>Your saved work</b> - every section you have answered, newest first</div>`;
-    saved.forEach(({k, p, n}) => {
-      h += `<button class="row ghost" onclick="resume('${k}')">
-        <span><span class="t">${esc(p.title || k)}</span><span class="s">${n} answered - continue where you stopped</span></span>
-        <span class="count">${p.done ? "done" : (p.i + 1) + "/" + p.qids.length}</span></button>`;
-    });
-    h += `</div>`;
-  }
-  const mixp = store.progress["mix:all"];
-  h += `<div class="cards" style="margin-top:18px">
-      <button class="row ghost" onclick="startSet('mix:all')">
-        <span><span class="t">Everything, mixed</span><span class="s">All ${total} questions shuffled together</span></span>
-        <span class="count">${(mixp&&!mixp.done)?mixp.i+"/"+mixp.qids.length:total}</span></button>
-      <button class="row ghost" onclick="resetAll()">
-        <span><span class="t">Reset my progress</span><span class="s">Clears every bank and starts fresh</span></span>
-        <span class="count">↺</span></button>
-    </div>
-    <div class="tip"><span class="flower">🌸</span> Your progress is saved on this phone.<br>Questions come from your 88-question interactive bank and the questions written from your lecture slides, each kept as its own section.<br>A question sits under a lecture only when its source names a real slide; the rest say "Not from a lecture".<br>A grey note means the source was wrong or unclear there.</div>`;
-  app().innerHTML = h;
-  window.scrollTo(0,0);
-}
-
 function renderBank(key){
   RM = resultMap();
   let title, sub, body = "";
@@ -738,7 +581,183 @@ function renderResults(p){
   window.scrollTo(0,0);
 }
 
-try{ renderHome(); }catch(e){ const el = document.getElementById("app"); if(el){ el.innerHTML = '<div class="panel"><span class="dd">The bank could not open your saved answers on this load. Reload the page.</span></div>'; } }
+
+/* ---------- per-lecture summaries (built from this bank's own lecture questions and slide pins) ---------- */
+const SUMS = {
+1:{
+ t:"المسجلات والعمليات الدقيقة",
+ blocks:[
+  {h:"الذاكرة والمسجلات",
+   li:["<b>MAR</b> بيشيل <b>العنوان</b> اللي بيتقرأ منه أو يتكتب فيه، و<b>MDR</b> هو اللي بيشيل <b>الداتا</b> نفسها.",
+       "المسجلات أسرع من الذاكرة، والعمليات عليها اسمها <b>microoperations</b>."],
+   tip:"⚠️ سؤال شائع: MAR بيشيل العنوان مش الداتا."},
+  {h:"العمليات الدقيقة",
+   li:["عملية أولية بتتنفذ في <b>نبضة ساعة واحدة</b> على بيانات في مسجل أو أكتر.",
+       "أمثلتها: <b>shift</b>, <b>load</b>, <b>clear</b>, <b>increment</b>."]},
+  {h:"الدوائر المنطقية",
+   tbl:{head:["النوع","الخرج بيعتمد على"],
+    rows:[["<b>Combinational</b>","المدخلات الحالية بس، مفيش ذاكرة"],
+          ["<b>Sequential</b>","المدخلات + الحالة السابقة، ومحتاجة <b>clock</b>"]]},
+   tip:"💡 Half adder و Full adder و Multiplexer = combinational. والـ flip-flop = sequential."}
+ ]},
+2:{
+ t:"نقل البيانات والـ Bus",
+ blocks:[
+  {h:"ليه بنستخدم Bus؟",
+   li:["توصيل كل مسجل بكل مسجل تاني بياخد <b>n(n−1)</b> خط، يعني تكلفة <b>O(n²)</b> وبتكبر بسرعة.",
+       "الـ <b>bus</b> = مجموعة أسلاك بتشيل المعلومات من أي مصدر لأي هدف، وبيوفر خطوط كتير."],
+   tip:"⚠️ الـ bus مش بيلغي الحاجة للـ <b>control circuits</b>؛ لسه لازم select lines وload signals."},
+  {h:"التحكم في النقل",
+   li:["دواير التحكم بتحدد <b>مصدر البيانات</b> و<b>المسجل الهدف</b> وبتفعّل إشارات التحميل.",
+       "طريقة <b>multiplexer</b>: كل بت من الـ bus ليه <b>4×1 MUX</b> لما يكون عندنا أربع مسجلات.",
+       "<b>ALU</b> مش وسيلة لنقل البيانات بين المسجلات والـ bus."]}
+ ]},
+4:{
+ t:"العمليات الحسابية والمنطقية والإزاحة",
+ blocks:[
+  {h:"أنواع العمليات الدقيقة",
+   li:["أربع أنواع: <b>register transfer</b>، <b>arithmetic</b>، <b>logic</b>، <b>shift</b>."]},
+  {h:"الحسابية",
+   li:["الطرح بيتعمل بجمع <b>2's complement</b>: <span class='en'>R3 ← R1 + R2' + 1</span> معناها R1 ناقص R2.",
+       "الجمع والطرح ممكن يتموا في دورة ساعة واحدة بدائرة مشتركة."]},
+  {h:"المنطقية",
+   li:["أربع عمليات أساسية بتتنفذ فعليًا: <b>AND</b>, <b>OR</b>, <b>XOR</b>, <b>NOT</b> (complement).",
+       "اختيار العملية بيكون بخطوط select زي <span class='en'>S1 S0</span>؛ و<span class='en'>11</span> بتدي <b>F = A'</b>.",
+       "<b>Selective complement</b> = XOR، و<b>mask</b> = AND، و<b>insert</b> = clear بالـ AND ثم OR."],
+   tip:"💡 مثال: A=1100, B=1010 → XOR = 0110، وAND = 1000."}
+ ]}
+};
+
+function sumHTML(n){
+  const s = SUMS[n]; if(!s) return "";
+  let h = "";
+  (s.blocks||[]).forEach(b => {
+    h += `<div class="card">${b.h?`<h3>${b.h}</h3>`:""}`;
+    if(b.li) h += `<ul>${b.li.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    if(b.tbl) h += `<div class="tblw"><table><tr>${b.tbl.head.map(c=>`<th>${c}</th>`).join("")}</tr>${b.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    if(b.tip) h += `<div class="tip">${b.tip}</div>`;
+    h += `</div>`;
+  });
+  return h;
+}
+
+function showSec(id){
+  document.querySelectorAll("section[data-sec]").forEach(s => s.classList.toggle("on", s.getAttribute("data-sec") === id));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.getAttribute("data-go") === id));
+  const nav = document.getElementById("nav"); if(nav) nav.style.display = "";
+  const el = document.getElementById("sec-" + id);
+  if(el) window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 120), behavior: "smooth"});
+}
+
+function renderHome(){
+  RM = resultMap();
+  const total = QS.length;
+  const all = statsFor(allQids());
+  const lecIds = QS.filter(q => q.l).map(q => q.i);
+  const lecSt = statsFor(lecIds);
+
+  let h = "";
+  h += `<section data-sec="lec" class="on" id="sec-lec">`;
+  h += `<div class="grid" style="margin:14px 0 4px">
+    <button class="tile" onclick="showSec('lec')"><b>${lecSt.total}</b><span>questions by lecture</span></button>
+    <button class="tile" onclick="showSec('banks')"><b>${SETS.length}</b><span>banks and papers</span></button>
+    <button class="tile" onclick="showSec('all')"><b>${total}</b><span>questions in all</span></button>
+  </div>`;
+
+  const last = store.lastKey && store.progress[store.lastKey];
+  if(last && last.i < last.qids.length && !last.done){
+    h += `<div class="cards"><button class="row primary" onclick="resume('${last.key}')">
+      <span><span class="t">Continue where I stopped</span><span class="s">${esc(last.title)}</span></span>
+      <span class="count">${last.i} / ${last.qids.length}</span></button></div>`;
+  }
+  const wrongAll = allWrongIds();
+  if(wrongAll.length){
+    h += `<div class="cards"><button class="row primary" onclick="startMistakes('all')">
+      <span><span class="t">My mistakes</span><span class="s">only the ones you got wrong, with the right answer and why</span></span>
+      <span class="count">${wrongAll.length}</span></button></div>`;
+  }
+
+  h += `<h2 class="sec">المحاضرات: ملخص وأسئلته</h2>`;
+  LECTS.forEach(L => {
+    const num = parseInt(L.id.slice(1), 10);
+    const ids = qidsForLecture(num); if(!ids.length) return;
+    const st = statsFor(ids);
+    const srcs = {};
+    ids.forEach(id => { const q = byId[id]; if(q) srcs[q.src] = (srcs[q.src]||0)+1; });
+    const top = Object.keys(srcs).sort((a,b)=>srcs[b]-srcs[a]).slice(0,4);
+    h += `<h2 class="sec" id="lec${num}" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="qnum">${num}</span> ${esc(L.name.replace(/^Lecture \d+ - /,""))}
+      <span class="dn">${st.done}/${st.total}</span></h2>`;
+    h += sumHTML(num);
+    h += `<div class="cards">${rowFor("lec:"+num, "Practice Lecture " + num, ids.length + " questions · " + top.join(" · "), ids, "lec:"+num)}</div>`;
+  });
+  h += `<div class="tip small" style="margin-top:16px">الملخصات دي مكتوبة من أسئلة المحاضرة نفسها ومن السلايدات اللي كل سؤال متثبت عليها. السلايدات نفسها مش منشورة هنا.</div>`;
+  h += `</section>`;
+
+  h += `<section data-sec="banks" id="sec-banks"><h2 class="sec">البنوك والامتحانات</h2><div class="doors">`;
+  h += `<button class="door" onclick="renderBank('lec')"><span class="dt">By lecture <span class="dn">${lecSt.done}/${lecSt.total}</span></span><span class="dd">Lecture 1 to lecture 8, every question that belongs to a lecture</span></button>`;
+  if((DATA.secs||[]).length){
+    const secIds = QS.filter(q => q.sc).map(q => q.i);
+    const s2 = statsFor(secIds);
+    h += `<button class="door" onclick="renderBank('sec')"><span class="dt">By section <span class="dn">${s2.done}/${s2.total}</span></span><span class="dd">your section decks, S1 to S9, wherever a question is covered</span></button>`;
+  }
+  GROUPS.forEach(g => {
+    const gids = qidsForGroup(g.key); if(!gids.length) return;
+    const st = statsFor(gids);
+    h += `<button class="door" onclick="renderBank('${g.key}')"><span class="dt">${g.name} <span class="dn">${st.done}/${st.total}</span></span><span class="dd">${esc(g.note)}</span>${statText(st)}${statBar(st)}</button>`;
+  });
+  h += `</div></section>`;
+
+  h += `<section data-sec="all" id="sec-all"><h2 class="sec">كل حاجة</h2>`;
+  h += `<div class="panel"><span class="dt" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span>Everything</span><span class="dn">${all.done} of ${all.total}</span></span>
+    <span class="dd"><span class="okc">${all.right} correct</span> · <span class="noc">${all.wrong} wrong</span> · ${all.done} of ${all.total} answered</span>${statBar(all)}</div>`;
+  const saved = Object.keys(store.progress).filter(k => {
+    const p = store.progress[k]; return p && p.res && Object.keys(p.res).length > 0 && k !== "mix:all";
+  }).map(k => ({k, p: store.progress[k], n: countAnswered(k, (store.progress[k].qids || []).filter(id => byId[id]))}))
+    .sort((a,b) => b.n - a.n).slice(0,6);
+  if(saved.length){
+    h += `<div class="cards"><div class="tip small" style="border:0;background:none;padding:0 0 6px"><b>Your saved work</b> - every section you have answered</div>`;
+    saved.forEach(({k, p, n}) => {
+      h += `<button class="row ghost" onclick="resume('${k}')"><span><span class="t">${esc(p.title || k)}</span><span class="s">${n} answered - continue where you stopped</span></span><span class="count">${p.done ? "done" : (p.i + 1) + "/" + p.qids.length}</span></button>`;
+    });
+    h += `</div>`;
+  }
+  const mixp = store.progress["mix:all"];
+  h += `<div class="cards">
+    <button class="row primary" onclick="startSet('mix:all')"><span><span class="t">Everything, mixed</span><span class="s">All ${total} questions shuffled together</span></span><span class="count">${(mixp&&!mixp.done)?mixp.i+"/"+mixp.qids.length:total}</span></button>
+    <button class="row ghost" onclick="resetAll()"><span><span class="t">Reset my progress</span><span class="s">Clears every bank and starts fresh</span></span><span class="count">↺</span></button>
+  </div>
+  <div class="tip small">🌸 تقدمك محفوظ على الموبايل. كل سؤال مكتوب مصدره، والسؤال بيتحسب تحت محاضرة لما مادتك تربطه بيها؛ غير كده بيقول "Not from a lecture".</div>`;
+  h += `</section>`;
+
+  app().innerHTML = h;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.getAttribute("data-go") === "lec"));
+  window.scrollTo(0,0);
+}
+
+/* nav visibility: hide it outside the home page */
+new MutationObserver(() => {
+  const nav = document.getElementById("nav"); if(!nav) return;
+  nav.style.display = document.querySelector("section[data-sec]") ? "" : "none";
+}).observe(document.body, {childList:true, subtree:true});
+
+try{ renderHome(); }catch(e){ document.getElementById("app").innerHTML = '<div class="panel"><span class="dd">The bank could not open your saved answers on this load. Reload the page.</span></div>'; }
+</script>
+<script>
+(function(){
+  var el = document.getElementById("dz"), src = document.getElementById("appsrc");
+  function fail(msg){ document.getElementById("app").innerHTML = '<div class="panel"><span class="dd">' + msg + '</span></div>'; }
+  if(!window.DecompressionStream){ fail("This browser is too old to open the bank. Update iOS or open it in Chrome."); return; }
+  try{
+    var b64 = el.textContent.replace(/\s+/g, "");
+    var bin = Uint8Array.from(atob(b64), function(c){ return c.charCodeAt(0); });
+    var stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
+    new Response(stream).text().then(function(txt){
+      window.DATA = JSON.parse(txt);
+      (0, eval)(src.textContent);
+    }).catch(function(e){ fail("The bank could not load its questions. Reload the page."); });
+  }catch(e){ fail("The bank could not load its questions. Reload the page."); }
+})();
 </script>
 </body>
 </html>
